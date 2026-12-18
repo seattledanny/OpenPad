@@ -1,0 +1,109 @@
+/* OpenPad v0.7 · Library search, chips, saved searches, load-to-bank, auto-tag status line.
+ * Linked after phrase.css.
+ * Tokens only (tokens.css + app.css). No text dimmer than --text-dim. */
+
+/* ── search field (existing .field.search, new bits) ── */
+.lib-head { gap: 10px; }
+.field.search input { flex: 1; min-width: 0; }
+.field.search .sr-x, .field.search .sr-star { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: var(--radius-sm); color: var(--text-dim); }
+.field.search .sr-x:hover, .field.search .sr-star:hover { color: var(--text); background: var(--wash-row-hover); }
+.field.search .sr-x svg, .field.search .sr-star svg { width: 14px; height: 14px; }
+.field.search .sr-star.on { color: var(--accent); }
+.field.search .sr-star.on svg { fill: currentColor; color: var(--accent); }   /* .field svg colour won over .on */
+.field.search.has .mono, .field.search:has(.sr-star:not([hidden])) .mono { display: none; }   /* ⌘F hides while ★ shows */               /* ⌘F hint hides while there is text */
+.field.search:focus-within { border-color: var(--accent); }
+
+/* ── quick chips (one at a time) ── */
+.sr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sr-chip { height: 24px; padding: 0 10px; border-radius: var(--radius-lg); border: 1px solid var(--border-strong); font: 600 11px/1 var(--font-sans); letter-spacing: .3px; color: var(--text); background: none; white-space: nowrap; transition: border-color var(--motion-quick), background var(--motion-quick); }
+.sr-chip:hover { border-color: var(--accent); }
+.sr-chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+/* ── saved searches row ── */
+.sr-saved { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sr-saved .eyebrow { color: var(--text-dim); margin-right: 2px; }
+.sv { height: 22px; display: inline-flex; align-items: center; gap: 5px; padding: 0 8px 0 7px; border-radius: var(--radius-sm); border: 1px dashed var(--border-strong); font: 500 11.5px/1 var(--font-sans); color: var(--text); white-space: nowrap; }
+.sv svg { width: 11px; height: 11px; color: var(--text-dim); }
+.sv em { font: 10px var(--font-mono); font-style: normal; color: var(--text-dim); }
+.sv:hover { border-color: var(--accent); }
+.sv.on { border-style: solid; border-color: var(--accent); background: var(--wash-accent-soft); }
+.sv.on svg { color: var(--accent); fill: currentColor; }
+.sr-saved .sv-none { font-size: 11.5px; color: var(--text-dim); }
+
+/* save-name inline (after ★ when nothing is saved under this query yet) */
+.sv-new { display: flex; gap: 6px; align-items: center; }
+.sv-new .field { min-height: 28px; padding: 3px 8px; font-size: 12.5px; flex: 1; min-width: 0; }
+.sv-new .btn { padding: 4px 10px; font-size: 12px; }
+
+/* ── results bar (sticky at the top of .lib-list while a search or chip is on) ── */
+.sr-bar { position: sticky; top: -6px; z-index: 2; margin: -6px -8px 4px; padding: 8px 12px 8px 14px; display: flex; align-items: center; gap: 8px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+.sr-n { font: 600 12px var(--font-sans); color: var(--text); white-space: nowrap; }
+.sr-alias { font: 10.5px var(--font-mono); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sr-alias b { color: var(--accent); font-weight: 400; }
+.sr-load { margin-left: auto; flex: none; padding: 4px 9px; font: 600 11px var(--font-sans); letter-spacing: .3px; border-radius: var(--radius-sm); }
+.sr-load svg { width: 13px; height: 13px; }
+.sr-load.open { border-color: var(--accent); color: var(--text); }
+
+/* bank picker + confirm (drops under the results bar, in the list flow) */
+.sr-pop { margin: 0 2px 8px; padding: 12px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--border-strong); box-shadow: var(--shadow-tooltip); display: flex; flex-direction: column; gap: 10px; }
+.sr-pop .sr-q { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+.sr-pop .sr-q b { color: var(--accent); font-weight: var(--wght-medium); }
+.sr-banks { display: flex; flex-direction: column; gap: 4px; }
+.sr-banks button { display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); font: 600 11px/1.1 var(--font-sans); letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; color: var(--text); text-align: left; }
+.sr-banks button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 6px color-mix(in srgb, var(--c) 60%, transparent); }
+.sr-banks button em { margin-left: auto; font: 10px var(--font-mono); font-style: normal; letter-spacing: 0; text-transform: none; color: var(--text-dim); }
+.sr-banks button:hover { border-color: var(--accent); }
+.sr-banks button.on { border-color: var(--accent); background: var(--wash-accent-soft); }
+.sr-map { display: flex; gap: 14px; align-items: center; }
+.sr-pads { display: grid; grid-template-columns: repeat(4, 14px); gap: 5px; padding: 7px; border-radius: 6px; background: var(--bg-deep); flex: none; }   /* 4×4 like the controller: what happens to each pad */
+.sr-pads i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.sr-pads i.new { background: var(--accent); border-color: var(--accent); }      /* gets a sound, was empty */
+.sr-pads i.rep { background: var(--warm); border-color: var(--warm); }          /* replaces a sound */
+.sr-pads i.keep { background: var(--border); }                                  /* stays as it is */
+.sr-key { display: flex; flex-direction: column; gap: 5px; font: 11px var(--font-mono); color: var(--text); }
+.sr-key span { display: inline-flex; align-items: center; gap: 4px; }
+.sr-key span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--k); border: 1px solid var(--kb, var(--k)); }
+.sr-warn { font-size: 12px; color: var(--warm); line-height: 1.4; }
+.sr-acts { display: flex; gap: 8px; justify-content: flex-end; }
+.sr-acts .btn { padding: 6px 12px; font-size: 12.5px; }
+
+/* ── result rows (existing .li grid; new rows inside) ── */
+.li .meta .li-sub { font: 10.5px var(--font-mono); color: var(--text-dim); }
+.li-said { grid-column: 2 / 4; font-size: 12px; color: var(--text); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li-said::before { content: "\201C"; color: var(--text-dim); }
+.li-said::after { content: "\201D"; color: var(--text-dim); }
+.li mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); border-radius: 2px; padding: 0; }
+.li .tags .why { border-color: var(--wash-accent-border); color: var(--text); }
+.li .tags .why i { font-style: normal; color: var(--text-dim); }
+.li .tags .at { border-style: dashed; color: var(--text-dim); }
+.li .tags .at::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--warm); }
+.li.sel { background: var(--wash-accent-soft); border-color: var(--wash-accent-border); }
+.li.sel .prev { border-color: var(--text-dim); }
+
+/* ── auto-tag status line (just above .lib-foot; hidden when idle/off) ── */
+.at-line { display: flex; align-items: center; gap: 8px; padding: 7px var(--space-16); border-top: 1px solid var(--border); font: 11px var(--font-mono); color: var(--text); }
+.at-line[hidden] { display: none; }
+.at-line .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.at-line.working .dot { background: none; width: 11px; height: 11px; border: 1.5px solid var(--border-strong); border-top-color: var(--accent); animation: lib-spin .9s linear infinite; }
+.at-line.offline .dot { background: var(--warm); }
+.at-line.error .dot { background: var(--rose); }
+.at-line em { font-style: normal; color: var(--text-dim); }
+.at-line .btn { margin-left: auto; padding: 2px 8px; font: 600 11px var(--font-sans); border-radius: var(--radius-sm); }
+.lib[data-tab="inbox"] .at-line { display: none; }
+
+/* ── toast with Undo (load-to-bank) ── */
+.toast.act { pointer-events: auto; white-space: nowrap; display: flex; align-items: center; gap: 14px; }
+.toast .undo { font: 600 12px var(--font-sans); letter-spacing: .4px; color: var(--accent); padding: 3px 8px; border-radius: var(--radius-sm); border: 1px solid var(--wash-accent-border); }
+.toast .undo:hover { background: var(--wash-accent-soft); }
+
+/* ── Build additions: states the design doesn't draw ── */
+.field.search [hidden] { display: none; }
+.lib[data-tab="inbox"] .sr-chips, .lib[data-tab="inbox"] .sr-saved { display: none; }
+.sr-saved .sv-new { flex: 1; min-width: 0; }
+.sv.rm { border-style: solid; border-color: var(--warm); color: var(--warm); }
+.sv.rm svg { color: var(--warm); }
+.sr-banks button:disabled { opacity: .5; cursor: default; }
+.lib-more { padding: 8px 12px; font: 11px var(--font-mono); color: var(--text-dim); }
+
+/* Long library names on pads (To bank) never overlap */
+.pad .name { max-width: 122px; overflow: hidden; text-overflow: ellipsis; }

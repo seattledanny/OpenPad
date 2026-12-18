@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "kind": "layout",
+  "name": "Party Starter",
+  "author": "OpenPad",
+  "description": "Hype sounds for the start of a party. Sounds are not included; OpenPad matches them by name and tags in your library.",
+  "created": "2026-12-18",
+  "app": "OpenPad 0.8.0",
+  "device": "mf3d",
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "banks": [
+    {
+      "n": 1,
+      "name": "Hype",
+      "color": "gold",
+      "pads": [
+        {
+          "type": "sound",
+          "name": "Air horn",
+          "color": "gold",
+          "sound": "air-horn",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Applause",
+          "color": "green",
+          "sound": "applause",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Drum roll",
+          "color": "orange",
+          "sound": "drum-roll",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Rimshot",
+          "color": "amber",
+          "sound": "rimshot",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Whistle",
+          "color": "cyan",
+          "sound": "whistle",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Bell",
+          "color": "white",
+          "sound": "bell",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Laser zap",
+          "color": "purple",
+          "sound": "laser",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Riser",
+          "color": "pink",
+          "sound": "riser",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "empty",
+          "name": "Empty",
+          "color": "off",
+          "anim": "Solid",
+          "idle": 0
+        },
+        {
+          "type": "empty",
+          "name": "Empty",
+          "color": "off",
+          "anim": "Solid",
+          "idle": 0
+        },
+        {
+          "type": "empty",
+          "name": "Empty",
+          "color": "off",
+          "anim": "Solid",
+          "idle": 0
+        },
+        {
+          "type": "empty",
+          "name": "Empty",
+          "color": "off",
+          "anim": "Solid",
+          "idle": 0
+        },
+        {
+          "type": "empty",
+          "name": "Empty",
+          "color": "off",
+          "anim": "Solid",
+          "idle": 0
+        },
+        {
+          "type": "empty",
+          "name": "Empty",
+          "color": "off",
+          "anim": "Solid",
+          "idle": 0
+        },
+        {
+          "type": "empty",
+          "name": "Empty",
+          "color": "off",
+          "anim": "Solid",
+          "idle": 0
+        },
+        {
+          "type": "stop",
+          "name": "Stop all",
+          "color": "red",
+          "anim": "Solid",
+          "idle": 35
+        }
+      ]
+    }
+  ],
+  "sounds": {
+    "air-horn": {
+      "name": "Air horn",
+      "file": "air-horn.wav",
+      "dur": 1.8,
+      "tags": [
+        "horn",
+        "hype"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "applause": {
+      "name": "Applause",
+      "file": "applause.wav",
+      "dur": 6.0,
+      "tags": [
+        "crowd",
+        "cheer"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "drum-roll": {
+      "name": "Drum roll",
+      "file": "drum-roll.wav",
+      "dur": 4.0,
+      "tags": [
+        "drums",
+        "build"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "rimshot": {
+      "name": "Rimshot",
+      "file": "rimshot.wav",
+      "dur": 1.2,
+      "tags": [
+        "drums",
+        "joke"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "whistle": {
+      "name": "Whistle",
+      "file": "whistle.wav",
+      "dur": 1.0,
+      "tags": [
+        "whistle",
+        "hype"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "bell": {
+      "name": "Bell",
+      "file": "bell.wav",
+      "dur": 2.5,
+      "tags": [
+        "bell",
+        "ding"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "laser": {
+      "name": "Laser zap",
+      "file": "laser-zap.wav",
+      "dur": 0.8,
+      "tags": [
+        "synth",
+        "fx"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "riser": {
+      "name": "Riser",
+      "file": "riser.wav",
+      "dur": 8.0,
+      "bpm": 128,
+      "tags": [
+        "build",
+        "fx"
+      ],
+      "type": "One-shot",
+      "included": false
+    }
+  }
+}

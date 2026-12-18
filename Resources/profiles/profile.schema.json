@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/seattledanny/OpenPad/blob/main/Resources/profiles/profile.schema.json",
+  "title": "OpenPad controller profile",
+  "description": "Describes one MIDI pad controller. See SCHEMA.md. Rules JSON Schema can't express (checked by the app): pads must have exactly rows x cols entries; rows x cols must be 16 or less; no two pads may send the same message; banks.fwBank must be an order of 1..count; for noteOffset, the highest pad note + offset x (count - 1) must be 127 or less.",
+  "type": "object",
+  "required": [
+    "id",
+    "match",
+    "grid",
+    "pads"
+  ],
+  "patternProperties": {
+    "^_": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1,
+      "description": "Profile format version. Always 1."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,40}$",
+      "description": "Unique id, also the file name (id.json)."
+    },
+    "name": {
+      "type": "string",
+      "description": "Shown in the app. Defaults to id."
+    },
+    "maker": {
+      "type": "string"
+    },
+    "learned": {
+      "type": "boolean",
+      "description": "true = confirmed on real hardware (Learn controller sets it)."
+    },
+    "match": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "Parts of the MIDI port name. A port whose name contains any of these is this controller. At least one non-empty string."
+    },
+    "grid": {
+      "type": "object",
+      "required": [
+        "rows",
+        "cols"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        }
+      }
+    },
+    "pads": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "description": "Bank-1 message of each pad, top-left to bottom-right as you hold the controller. null = no pad in that spot. At least one non-null.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "$ref": "#/$defs/msg"
+          }
+        ]
+      }
+    },
+    "banks": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^_": {}
+      },
+      "properties": {
+        "mode": {
+          "enum": [
+            "noteOffset",
+            "app",
+            "none"
+          ],
+          "default": "none"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "noteOffset only: how far each hardware bank shifts the notes. Must be > 0 for noteOffset."
+        },
+        "fwBank": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "description": "noteOffset only: fwBank[n-1] = which hardware bank is app bank n. Leave out for 1, 2, 3..."
+        },
+        "select": {
+          "type": "array",
+          "description": "Messages the controller sends when you change bank on it. List them left to right as held.",
+          "items": {
+            "type": "object",
+            "required": [
+              "ch",
+              "bank"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ch": {
+                "$ref": "#/$defs/ch"
+              },
+              "note": {
+                "$ref": "#/$defs/byte"
+              },
+              "cc": {
+                "$ref": "#/$defs/byte"
+              },
+              "bank": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5,
+                "description": "App bank this message picks."
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "note"
+                ]
+              },
+              {
+                "required": [
+                  "cc"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sides": {
+      "type": "array",
+      "description": "Extra buttons that are the same in every bank.",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "ch"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable id, e.g. left-0. Your button settings are saved under it."
+          },
+          "ch": {
+            "$ref": "#/$defs/ch"
+          },
+          "note": {
+            "$ref": "#/$defs/byte"
+          },
+          "cc": {
+            "$ref": "#/$defs/byte"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "note"
+            ]
+          },
+          {
+            "required": [
+              "cc"
+            ]
+          }
+        ]
+      }
+    },
+    "led": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^_": {}
+      },
+      "properties": {
+        "type": {
+          "enum": [
+            "mf3d",
+            "noteVelocity",
+            "none"
+          ],
+          "default": "none"
+        },
+        "ring": {
+          "type": "boolean",
+          "default": false,
+          "description": "Only a ring around each pad lights (drawn that way on screen)."
+        },
+        "colorCh": {
+          "$ref": "#/$defs/ch",
+          "default": 3,
+          "description": "mf3d: channel for color."
+        },
+        "brightCh": {
+          "$ref": "#/$defs/ch",
+          "default": 4,
+          "description": "mf3d: channel for brightness."
+        },
+        "bright": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "mf3d: brightness velocities.",
+          "properties": {
+            "off": {
+              "$ref": "#/$defs/byte",
+              "default": 18
+            },
+            "dim": {
+              "$ref": "#/$defs/byte",
+              "default": 22
+            },
+            "bright": {
+              "$ref": "#/$defs/byte",
+              "default": 33
+            }
+          }
+        },
+        "ch": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ch"
+            },
+            {
+              "const": "same"
+            }
+          ],
+          "description": "noteVelocity: channel for LED messages. \"same\" or left out = each pad's own channel."
+        },
+        "offVelocity": {
+          "$ref": "#/$defs/byte",
+          "default": 0,
+          "description": "noteVelocity: velocity that turns a pad off."
+        },
+        "palette": {
+          "type": "object",
+          "description": "Color name -> velocity. Names the app uses: off, red, orange, amber, gold, lime, green, cyan, blue, purple, pink, white.",
+          "propertyNames": {
+            "enum": [
+              "off",
+              "red",
+              "orange",
+              "amber",
+              "gold",
+              "lime",
+              "green",
+              "cyan",
+              "blue",
+              "purple",
+              "pink",
+              "white"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/byte"
+          }
+        },
+        "maxPerTick": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 512,
+          "default": 48,
+          "description": "Most LED messages sent per 30 Hz tick while a light show runs. Lower it if the controller drops LED messages."
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "mf3d",
+            "grid"
+          ],
+          "default": "grid",
+          "description": "How the controller is drawn. Use grid for anything that is not a Midi Fighter 3D."
+        },
+        "glb": {
+          "type": "null",
+          "description": "Reserved. Use null."
+        },
+        "image": {
+          "type": "null",
+          "description": "Reserved. Use null."
+        }
+      }
+    },
+    "outNotes": {
+      "enum": [
+        "pad",
+        "grid"
+      ],
+      "default": "grid",
+      "description": "Notes sent on OpenPad Out. grid = 36 + 16 x (bank - 1) + pad index. pad = the pad's own note + offset x (bank - 1)."
+    },
+    "kind": {
+      "const": "device"
+    },
+    "author": {
+      "$ref": "#/$defs/author"
+    },
+    "description": {
+      "$ref": "#/$defs/description"
+    },
+    "created": {
+      "$ref": "#/$defs/created"
+    },
+    "app": {
+      "$ref": "#/$defs/app"
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "true = someone tested this file on the real device. Leave false for files written from a MIDI chart. Defaults to learned."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://\\S+$"
+      },
+      "description": "Where the MIDI numbers came from: the maker's MIDI chart or manual, as URLs."
+    },
+    "controls": {
+      "type": "array",
+      "description": "Knobs, faders, encoders and extra buttons outside the pad grid.",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "kind",
+          "ch"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,40}$",
+            "description": "Stable id, e.g. knob-1. Mappings point at it."
+          },
+          "kind": {
+            "enum": [
+              "knob",
+              "fader",
+              "encoder",
+              "button"
+            ]
+          },
+          "ch": {
+            "$ref": "#/$defs/ch"
+          },
+          "note": {
+            "$ref": "#/$defs/byte"
+          },
+          "cc": {
+            "$ref": "#/$defs/byte"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "note"
+            ]
+          },
+          {
+            "required": [
+              "cc"
+            ]
+          }
+        ]
+      }
+    },
+    "tilt": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^_": {}
+      },
+      "description": "Optional tilt sensor (used by the Lights tab). Each axis is a CC: value 0-127, center = level.",
+      "properties": {
+        "x": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ch",
+            "cc"
+          ],
+          "properties": {
+            "ch": {
+              "$ref": "#/$defs/ch"
+            },
+            "cc": {
+              "$ref": "#/$defs/byte"
+            }
+          },
+          "description": "Left/right tilt CC (right side down = higher)."
+        },
+        "y": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ch",
+            "cc"
+          ],
+          "properties": {
+            "ch": {
+              "$ref": "#/$defs/ch"
+            },
+            "cc": {
+              "$ref": "#/$defs/byte"
+            }
+          },
+          "description": "Front/back tilt CC (near side down = higher)."
+        },
+        "center": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 126,
+          "default": 64,
+          "description": "CC value when the controller lies flat."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "description": "MIDI channel, 1-16 (not 0-15)."
+    },
+    "byte": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127
+    },
+    "msg": {
+      "type": "object",
+      "required": [
+        "ch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ch": {
+          "$ref": "#/$defs/ch"
+        },
+        "note": {
+          "$ref": "#/$defs/byte"
+        },
+        "cc": {
+          "$ref": "#/$defs/byte"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "note"
+          ]
+        },
+        {
+          "required": [
+            "cc"
+          ]
+        }
+      ]
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ][0-9:.]+(Z|[+-]\\d{2}:?\\d{2})?)?$",
+      "description": "ISO date, e.g. 2026-12-18 or 2026-12-18T10:00:00Z."
+    },
+    "app": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "App that wrote the file, e.g. OpenPad 0.8.0."
+    }
+  }
+}

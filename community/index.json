@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "generated": "2026-12-18T19:07:10Z",
+  "items": [
+    {
+      "kind": "device",
+      "id": "devices/synido-tempopad",
+      "name": "Synido TempoPAD",
+      "device": "synido-tempopad",
+      "author": "OpenPad",
+      "verified": false,
+      "path": "community/devices/synido-tempopad.json",
+      "rawUrl": "https://raw.githubusercontent.com/seattledanny/OpenPad/main/community/devices/synido-tempopad.json"
+    },
+    {
+      "kind": "layout",
+      "id": "layouts/party-starter",
+      "name": "Party Starter",
+      "device": "mf3d",
+      "author": "OpenPad",
+      "hasSounds": false,
+      "path": "community/layouts/party-starter.json",
+      "rawUrl": "https://raw.githubusercontent.com/seattledanny/OpenPad/main/community/layouts/party-starter.json"
+    },
+    {
+      "kind": "layout",
+      "id": "layouts/raffle-night",
+      "name": "Raffle Night",
+      "device": null,
+      "author": "OpenPad",
+      "hasSounds": false,
+      "path": "community/layouts/raffle-night.json",
+      "rawUrl": "https://raw.githubusercontent.com/seattledanny/OpenPad/main/community/layouts/raffle-night.json"
+    },
+    {
+      "kind": "mapping",
+      "id": "mappings/party-buttons",
+      "name": "Party buttons",
+      "device": "mf3d",
+      "author": "OpenPad",
+      "path": "community/mappings/party-buttons.json",
+      "rawUrl": "https://raw.githubusercontent.com/seattledanny/OpenPad/main/community/mappings/party-buttons.json"
+    }
+  ]
+}

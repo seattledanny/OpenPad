@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "kind": "device",
+  "id": "akai-apc-mini-mk2",
+  "name": "Akai APC mini mk2",
+  "maker": "Akai Professional",
+  "learned": false,
+  "verified": false,
+  "sources": [
+    "https://cdn.inmusicbrands.com/akai/attachments/APC%20mini%20mk2%20-%20Communication%20Protocol%20-%20v1.0.pdf"
+  ],
+  "_notes": "Mode: Session View (pads send notes 0-63 on channel 1, port 0). The 8x8 has no single-offset quadrant banks (rows are 8 apart), so OpenPad uses the bottom-left 4x4 (notes 0-3, 8-11, 16-19, 24-27) with 4 app banks. Drum Mode (channel 10) and Note Mode (port 1) are not covered. LEDs: note on channel 7 = solid 100% brightness, velocity = colour from the 128-colour table in the protocol PDF; velocity 0 = black. Sides = Scene Launch 1-8 (single green LED, velocity 1 on / 0 off, not driven by OpenPad). UNSURE: macOS port names; match uses 'APC mini mk2' which should cover both of its ports.",
+  "match": [
+    "APC mini mk2"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 1,
+      "note": 24
+    },
+    {
+      "ch": 1,
+      "note": 25
+    },
+    {
+      "ch": 1,
+      "note": 26
+    },
+    {
+      "ch": 1,
+      "note": 27
+    },
+    {
+      "ch": 1,
+      "note": 16
+    },
+    {
+      "ch": 1,
+      "note": 17
+    },
+    {
+      "ch": 1,
+      "note": 18
+    },
+    {
+      "ch": 1,
+      "note": 19
+    },
+    {
+      "ch": 1,
+      "note": 8
+    },
+    {
+      "ch": 1,
+      "note": 9
+    },
+    {
+      "ch": 1,
+      "note": 10
+    },
+    {
+      "ch": 1,
+      "note": 11
+    },
+    {
+      "ch": 1,
+      "note": 0
+    },
+    {
+      "ch": 1,
+      "note": 1
+    },
+    {
+      "ch": 1,
+      "note": 2
+    },
+    {
+      "ch": 1,
+      "note": 3
+    }
+  ],
+  "banks": {
+    "mode": "app",
+    "count": 4,
+    "offset": 0,
+    "select": []
+  },
+  "sides": [
+    {
+      "key": "scene-1",
+      "ch": 1,
+      "note": 112,
+      "label": "Scene 1"
+    },
+    {
+      "key": "scene-2",
+      "ch": 1,
+      "note": 113,
+      "label": "Scene 2"
+    },
+    {
+      "key": "scene-3",
+      "ch": 1,
+      "note": 114,
+      "label": "Scene 3"
+    },
+    {
+      "key": "scene-4",
+      "ch": 1,
+      "note": 115,
+      "label": "Scene 4"
+    },
+    {
+      "key": "scene-5",
+      "ch": 1,
+      "note": 116,
+      "label": "Scene 5"
+    },
+    {
+      "key": "scene-6",
+      "ch": 1,
+      "note": 117,
+      "label": "Scene 6"
+    },
+    {
+      "key": "scene-7",
+      "ch": 1,
+      "note": 118,
+      "label": "Scene 7"
+    },
+    {
+      "key": "scene-8",
+      "ch": 1,
+      "note": 119,
+      "label": "Scene 8"
+    }
+  ],
+  "controls": [
+    {
+      "key": "fader-1",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 48,
+      "label": "Fader 1"
+    },
+    {
+      "key": "fader-2",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 49,
+      "label": "Fader 2"
+    },
+    {
+      "key": "fader-3",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 50,
+      "label": "Fader 3"
+    },
+    {
+      "key": "fader-4",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 51,
+      "label": "Fader 4"
+    },
+    {
+      "key": "fader-5",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 52,
+      "label": "Fader 5"
+    },
+    {
+      "key": "fader-6",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 53,
+      "label": "Fader 6"
+    },
+    {
+      "key": "fader-7",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 54,
+      "label": "Fader 7"
+    },
+    {
+      "key": "fader-8",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 55,
+      "label": "Fader 8"
+    },
+    {
+      "key": "fader-9",
+      "kind": "fader",
+      "ch": 1,
+      "cc": 56,
+      "label": "Master"
+    },
+    {
+      "key": "track-1",
+      "kind": "button",
+      "ch": 1,
+      "note": 100,
+      "label": "Track 1"
+    },
+    {
+      "key": "track-2",
+      "kind": "button",
+      "ch": 1,
+      "note": 101,
+      "label": "Track 2"
+    },
+    {
+      "key": "track-3",
+      "kind": "button",
+      "ch": 1,
+      "note": 102,
+      "label": "Track 3"
+    },
+    {
+      "key": "track-4",
+      "kind": "button",
+      "ch": 1,
+      "note": 103,
+      "label": "Track 4"
+    },
+    {
+      "key": "track-5",
+      "kind": "button",
+      "ch": 1,
+      "note": 104,
+      "label": "Track 5"
+    },
+    {
+      "key": "track-6",
+      "kind": "button",
+      "ch": 1,
+      "note": 105,
+      "label": "Track 6"
+    },
+    {
+      "key": "track-7",
+      "kind": "button",
+      "ch": 1,
+      "note": 106,
+      "label": "Track 7"
+    },
+    {
+      "key": "track-8",
+      "kind": "button",
+      "ch": 1,
+      "note": 107,
+      "label": "Track 8"
+    },
+    {
+      "key": "shift",
+      "kind": "button",
+      "ch": 1,
+      "note": 122,
+      "label": "Shift"
+    }
+  ],
+  "led": {
+    "type": "noteVelocity",
+    "ring": false,
+    "ch": 7,
+    "offVelocity": 0,
+    "palette": {
+      "off": 0,
+      "red": 5,
+      "orange": 9,
+      "amber": 96,
+      "gold": 13,
+      "lime": 17,
+      "green": 21,
+      "cyan": 37,
+      "blue": 45,
+      "purple": 49,
+      "pink": 53,
+      "white": 3
+    }
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  }
+}

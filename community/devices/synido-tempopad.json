@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "device",
+  "id": "synido-tempopad",
+  "name": "Synido TempoPAD",
+  "maker": "Synido",
+  "author": "OpenPad",
+  "description": "16-pad USB controller. Written from the maker's docs, not tested on a real unit yet.",
+  "created": "2026-12-18",
+  "app": "OpenPad 0.8.0",
+  "verified": false,
+  "sources": [
+    "https://www.synido.com/pages/downloads"
+  ],
+  "learned": false,
+  "match": [
+    "TempoPad",
+    "TempoPAD",
+    "Synido"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 1,
+      "note": 48
+    },
+    {
+      "ch": 1,
+      "note": 49
+    },
+    {
+      "ch": 1,
+      "note": 50
+    },
+    {
+      "ch": 1,
+      "note": 51
+    },
+    {
+      "ch": 1,
+      "note": 44
+    },
+    {
+      "ch": 1,
+      "note": 45
+    },
+    {
+      "ch": 1,
+      "note": 46
+    },
+    {
+      "ch": 1,
+      "note": 47
+    },
+    {
+      "ch": 1,
+      "note": 40
+    },
+    {
+      "ch": 1,
+      "note": 41
+    },
+    {
+      "ch": 1,
+      "note": 42
+    },
+    {
+      "ch": 1,
+      "note": 43
+    },
+    {
+      "ch": 1,
+      "note": 36
+    },
+    {
+      "ch": 1,
+      "note": 37
+    },
+    {
+      "ch": 1,
+      "note": 38
+    },
+    {
+      "ch": 1,
+      "note": 39
+    }
+  ],
+  "banks": {
+    "count": 4,
+    "mode": "app",
+    "offset": 0,
+    "select": []
+  },
+  "sides": [],
+  "led": {
+    "type": "none",
+    "ring": false
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  },
+  "controls": []
+}

@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "kind": "device",
+  "id": "novation-launchpad-s",
+  "name": "Novation Launchpad S",
+  "maker": "Novation",
+  "learned": false,
+  "verified": false,
+  "sources": [
+    "https://fael-downloads-prod.focusrite.com/customer/prod/s3fs-public/novation/downloads/4700/launchpad-s-prm.pdf",
+    "https://fael-downloads-prod.focusrite.com/customer/prod/downloads/launchpad-programmers-reference.pdf"
+  ],
+  "_notes": "Mode: X-Y layout (the power-on default, channel 1, note = 16 x row + column, row 0 at the top). Only 16 x 8 notes, so no single offset makes 4 quadrant banks: OpenPad uses the bottom-left 4x4 (64-67, 80-83, 96-99, 112-115) with 4 app banks. LEDs: bi-colour red/green; note on channel 1, velocity from the reference's 'normal use' table (12 off, 15 red, 63 amber, 62 yellow, 60 green). Sides = round scene buttons (column 8: notes 8, 24 ... 120). Controls = top round buttons (CC 104-111). UNSURE: the Launchpad S reference says it is 'largely similar' to the original Launchpad; Launchpad Mini (mk1/mk2) is likely the same but no document read here confirms it, so only 'Launchpad S' is matched.",
+  "match": [
+    "Launchpad S"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 1,
+      "note": 64
+    },
+    {
+      "ch": 1,
+      "note": 65
+    },
+    {
+      "ch": 1,
+      "note": 66
+    },
+    {
+      "ch": 1,
+      "note": 67
+    },
+    {
+      "ch": 1,
+      "note": 80
+    },
+    {
+      "ch": 1,
+      "note": 81
+    },
+    {
+      "ch": 1,
+      "note": 82
+    },
+    {
+      "ch": 1,
+      "note": 83
+    },
+    {
+      "ch": 1,
+      "note": 96
+    },
+    {
+      "ch": 1,
+      "note": 97
+    },
+    {
+      "ch": 1,
+      "note": 98
+    },
+    {
+      "ch": 1,
+      "note": 99
+    },
+    {
+      "ch": 1,
+      "note": 112
+    },
+    {
+      "ch": 1,
+      "note": 113
+    },
+    {
+      "ch": 1,
+      "note": 114
+    },
+    {
+      "ch": 1,
+      "note": 115
+    }
+  ],
+  "banks": {
+    "mode": "app",
+    "count": 4,
+    "offset": 0,
+    "select": []
+  },
+  "sides": [
+    {
+      "key": "scene-1",
+      "ch": 1,
+      "note": 8,
+      "label": "Scene 1"
+    },
+    {
+      "key": "scene-2",
+      "ch": 1,
+      "note": 24,
+      "label": "Scene 2"
+    },
+    {
+      "key": "scene-3",
+      "ch": 1,
+      "note": 40,
+      "label": "Scene 3"
+    },
+    {
+      "key": "scene-4",
+      "ch": 1,
+      "note": 56,
+      "label": "Scene 4"
+    },
+    {
+      "key": "scene-5",
+      "ch": 1,
+      "note": 72,
+      "label": "Scene 5"
+    },
+    {
+      "key": "scene-6",
+      "ch": 1,
+      "note": 88,
+      "label": "Scene 6"
+    },
+    {
+      "key": "scene-7",
+      "ch": 1,
+      "note": 104,
+      "label": "Scene 7"
+    },
+    {
+      "key": "scene-8",
+      "ch": 1,
+      "note": 120,
+      "label": "Scene 8"
+    }
+  ],
+  "controls": [
+    {
+      "key": "top-1",
+      "kind": "button",
+      "ch": 1,
+      "cc": 104,
+      "label": "Top 1"
+    },
+    {
+      "key": "top-2",
+      "kind": "button",
+      "ch": 1,
+      "cc": 105,
+      "label": "Top 2"
+    },
+    {
+      "key": "top-3",
+      "kind": "button",
+      "ch": 1,
+      "cc": 106,
+      "label": "Top 3"
+    },
+    {
+      "key": "top-4",
+      "kind": "button",
+      "ch": 1,
+      "cc": 107,
+      "label": "Top 4"
+    },
+    {
+      "key": "top-5",
+      "kind": "button",
+      "ch": 1,
+      "cc": 108,
+      "label": "Top 5"
+    },
+    {
+      "key": "top-6",
+      "kind": "button",
+      "ch": 1,
+      "cc": 109,
+      "label": "Top 6"
+    },
+    {
+      "key": "top-7",
+      "kind": "button",
+      "ch": 1,
+      "cc": 110,
+      "label": "Top 7"
+    },
+    {
+      "key": "top-8",
+      "kind": "button",
+      "ch": 1,
+      "cc": 111,
+      "label": "Top 8"
+    }
+  ],
+  "led": {
+    "type": "noteVelocity",
+    "ring": false,
+    "ch": 1,
+    "offVelocity": 12,
+    "palette": {
+      "off": 12,
+      "red": 15,
+      "amber": 63,
+      "gold": 62,
+      "green": 60
+    }
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  }
+}

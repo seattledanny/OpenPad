@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "id": "mf3d",
+  "name": "Midi Fighter 3D",
+  "maker": "DJ TechTools",
+  "learned": true,
+  "_doc": "Controller profile. pads[i] = bank-1 message of slot i, top-left → bottom-right AS HELD.",
+  "match": [
+    "Midi Fighter 3D",
+    "USB MIDI Device"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 3,
+      "note": 39
+    },
+    {
+      "ch": 3,
+      "note": 38
+    },
+    {
+      "ch": 3,
+      "note": 37
+    },
+    {
+      "ch": 3,
+      "note": 36
+    },
+    {
+      "ch": 3,
+      "note": 43
+    },
+    {
+      "ch": 3,
+      "note": 42
+    },
+    {
+      "ch": 3,
+      "note": 41
+    },
+    {
+      "ch": 3,
+      "note": 40
+    },
+    {
+      "ch": 3,
+      "note": 47
+    },
+    {
+      "ch": 3,
+      "note": 46
+    },
+    {
+      "ch": 3,
+      "note": 45
+    },
+    {
+      "ch": 3,
+      "note": 44
+    },
+    {
+      "ch": 3,
+      "note": 51
+    },
+    {
+      "ch": 3,
+      "note": 50
+    },
+    {
+      "ch": 3,
+      "note": 49
+    },
+    {
+      "ch": 3,
+      "note": 48
+    }
+  ],
+  "banks": {
+    "count": 4,
+    "mode": "noteOffset",
+    "offset": 16,
+    "select": [
+      {
+        "ch": 4,
+        "note": 3,
+        "bank": 1
+      },
+      {
+        "ch": 4,
+        "note": 2,
+        "bank": 2
+      },
+      {
+        "ch": 4,
+        "note": 1,
+        "bank": 3
+      },
+      {
+        "ch": 4,
+        "note": 0,
+        "bank": 4
+      }
+    ],
+    "_doc": "noteOffset: app bank n slot i = pads[i].note + offset*(fwBank[n-1]-1); hardware switches banks and tells us via select (listed LEFT to RIGHT as held; bank = APP bank). fwBank absent = [1,2,..]. MF3D: leftmost bar = firmware bank 4 (notes 84-99) = app bank 1. app: same notes every bank, app switches. none: 1 bank.",
+    "fwBank": [
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "sides": [
+    {
+      "key": "left-0",
+      "ch": 4,
+      "note": 23,
+      "label": "Left 1"
+    },
+    {
+      "key": "left-1",
+      "ch": 4,
+      "note": 24,
+      "label": "Left 2"
+    },
+    {
+      "key": "left-2",
+      "ch": 4,
+      "note": 25,
+      "label": "Left 3"
+    },
+    {
+      "key": "right-0",
+      "ch": 4,
+      "note": 20,
+      "label": "Right 1"
+    },
+    {
+      "key": "right-1",
+      "ch": 4,
+      "note": 21,
+      "label": "Right 2"
+    },
+    {
+      "key": "right-2",
+      "ch": 4,
+      "note": 22,
+      "label": "Right 3"
+    }
+  ],
+  "led": {
+    "type": "mf3d",
+    "ring": true,
+    "colorCh": 3,
+    "brightCh": 4,
+    "bright": {
+      "off": 18,
+      "dim": 22,
+      "bright": 33
+    },
+    "palette": {
+      "off": 0,
+      "red": 15,
+      "orange": 27,
+      "amber": 27,
+      "gold": 39,
+      "lime": 51,
+      "green": 63,
+      "cyan": 75,
+      "blue": 87,
+      "purple": 99,
+      "pink": 111,
+      "white": 124
+    },
+    "_doc": "mf3d: note-on colorCh same note, velocity = colour from palette; note-on brightCh same note, velocity 18-33 = 0-100%. ring = only a ring around the cap lights. Colour check overrides palette per device (config devices[].ledMap)."
+  },
+  "view": {
+    "kind": "mf3d",
+    "glb": null,
+    "image": null
+  },
+  "outNotes": "pad",
+  "_doc_outNotes": "OpenPad Out note: pad = pads[i].note + offset*(appBank-1) (v0.2 formula, Serato/SoundSwitch mappings stay); grid (default) = 36 + 16*(bank-1) + slot"
+}

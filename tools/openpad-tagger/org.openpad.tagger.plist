@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template. install.sh fills in the __PLACEHOLDERS__ and your OPENPAD_TAGGER_* settings.
+     No secrets go in here: the API key (if you use one) lives in ~/.config/openpad-tagger/anthropic-api-key. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>org.openpad.tagger</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string>
+    <string>-I</string>
+    <string>__DEST__/tagger.py</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>__HOME__</string>
+    <key>PATH</key><string>__PATH__</string>
+    <key>LANG</key><string>en_US.UTF-8</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/openpad-tagger.out.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/openpad-tagger.out.log</string>
+</dict>
+</plist>

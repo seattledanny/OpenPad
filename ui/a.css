@@ -1,0 +1,67 @@
+/* Direction A · the whole controller drawn in code.
+ * New tokens · hardware surface (only for drawing the white MF3D). */
+:root {
+  --hw-body:       #eef0f3;
+  --hw-body-shade: #d9dde3;
+  --hw-side:       #c4c9d1;
+  --hw-chrome-hi:  #f7f9fb;
+  --hw-chrome-lo:  #8e97a3;
+  --hw-ink:        #5b6470;  /* labels printed on the white body */
+  --hw-slot:       #1f2329;  /* smoked bank-bar window */
+}
+
+.rig { position: relative; width: 540px; transition: transform var(--motion-deliberate) var(--ease-out-quart); transform-style: preserve-3d; }
+.body {
+  position: relative; width: 540px; height: 572px; border-radius: 34px;
+  padding: 30px 34px 0;
+  background: radial-gradient(120% 90% at 30% 10%, #fbfcfd, var(--hw-body) 45%, var(--hw-body-shade));
+  box-shadow: 0 2px 0 #fff inset, 0 -2px 0 var(--hw-body-shade) inset, 0 10px 0 var(--hw-side), 0 40px 80px rgba(0,0,0,.55);
+  transform-style: preserve-3d;
+}
+.pads { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 118px; }
+.pad { width: 92px; height: 92px; margin: 4px auto 0; border-radius: 50%; }
+.pad > span:not(.name) { position: absolute; border-radius: 50%; pointer-events: none; }
+.pad .ring { inset: 0; background: conic-gradient(from 210deg, var(--hw-chrome-hi), var(--hw-chrome-lo) 25%, var(--hw-chrome-hi) 45%, var(--hw-chrome-lo) 70%, var(--hw-chrome-hi)); box-shadow: 0 3px 6px rgba(0,0,0,.25), 0 0 0 1px rgba(0,0,0,.12); }
+/* LED: lights the clear collar between chrome and cap */
+.pad .glow { inset: 8px; background: var(--c); opacity: .62; box-shadow: 0 0 16px 3px color-mix(in srgb, var(--c) 70%, transparent); transition: opacity var(--motion-base), box-shadow var(--motion-base); }
+.pad .cap { inset: 15px; background: radial-gradient(circle at 38% 32%, #fff, color-mix(in srgb, var(--c) 14%, #eef0f3) 60%, color-mix(in srgb, var(--c) 22%, #cfd4db)); box-shadow: 0 2px 3px rgba(0,0,0,.25), 0 -1px 0 rgba(0,0,0,.08) inset; transition: transform var(--motion-instant); }
+.pad .name { color: var(--hw-ink); margin-top: 7px; }
+.pad.empty .glow { background: #c9ced6; opacity: .9; box-shadow: none; }
+.pad.empty .cap { background: radial-gradient(circle at 38% 32%, #fff, #eef0f3 60%, #d3d8de); }
+.pad.pulse .glow { animation: beat 484ms ease-in-out infinite alternate; }  /* 124 BPM */
+@keyframes beat { from { opacity: .4; } to { opacity: 1; } }
+.pad:hover .glow { opacity: .9; }
+.pad.hit .glow { opacity: 1; box-shadow: 0 0 40px 12px var(--c); }
+.pad.hit .cap { transform: scale(.93); }
+.pad.sel::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg-deep), 0 0 0 4px var(--accent); }
+
+/* bank bars: smoked windows along the bottom edge (as the player holds it) */
+.bars { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
+.bar { height: 22px; width: 84px; margin: 0 auto; border-radius: 5px; background: var(--hw-slot); box-shadow: 0 1px 0 #fff, 0 0 0 2px var(--hw-body-shade), inset 0 2px 4px rgba(0,0,0,.6); position: relative; }
+.bar span { position: absolute; inset: 5px 8px; border-radius: 2px; background: var(--c); opacity: .12; transition: opacity var(--motion-base), box-shadow var(--motion-base); }
+.bar.on span { opacity: 1; box-shadow: 0 0 14px 3px var(--c); }
+.bar:hover span { opacity: .5; }
+.bar.on:hover span { opacity: 1; }
+.bar::after { content: attr(data-b); position: absolute; top: 100%; left: 50%; translate: -50% 0; margin-top: 6px; font: 600 9px var(--font-mono); color: var(--hw-ink); opacity: .7; }
+
+/* 3D faces (only in Angle view) */
+.face { position: absolute; background: linear-gradient(var(--hw-side), #aab0b9); display: none; }
+.face.front { left: 20px; right: 20px; bottom: 0; height: 70px; transform-origin: bottom; transform: rotateX(90deg); border-radius: 0 0 20px 20px; }
+.face.right { top: 20px; bottom: 20px; right: 0; width: 70px; transform-origin: right; transform: rotateY(-90deg); background: linear-gradient(90deg, #b9bfc8, #9ea5af); border-radius: 0 20px 20px 0; }
+
+/* side buttons: on the body's left and right walls */
+.sides { position: absolute; top: 120px; display: flex; flex-direction: column; gap: 46px; }
+.sides.left { left: -12px; } .sides.right { right: -12px; align-items: flex-end; }
+.side { width: 12px; height: 58px; background: linear-gradient(90deg, var(--hw-side), var(--hw-body)); border-radius: 4px; position: relative; box-shadow: 0 2px 4px rgba(0,0,0,.4); transition: transform var(--motion-instant); }
+.sides.right .side { background: linear-gradient(270deg, var(--hw-side), var(--hw-body)); }
+.side span { position: absolute; top: 50%; translate: 0 -50%; font: 600 10px var(--font-sans); letter-spacing: .6px; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; transition: color var(--motion-quick); }
+.sides.left .side span { right: calc(100% + 12px); } .sides.right .side span { left: calc(100% + 12px); }
+.side:hover span, .side.sel span { color: var(--text); }
+.side.sel { box-shadow: 0 0 0 2px var(--bg-deep), 0 0 0 4px var(--accent); }
+.side.hit { transform: scaleX(.6); }
+
+.floor { perspective: 1900px; }
+.floor[data-view="angle"] .rig { transform: rotateX(46deg) rotateZ(-24deg) translateY(-40px) scale(.86); }
+.floor[data-view="angle"] .face { display: block; }
+.floor[data-view="angle"] .body { box-shadow: 0 2px 0 #fff inset; }
+.floor[data-view="angle"] .side span { opacity: 0; }

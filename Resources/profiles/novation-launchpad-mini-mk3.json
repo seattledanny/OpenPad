@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "device",
+  "id": "novation-launchpad-mini-mk3",
+  "name": "Novation Launchpad Mini [MK3]",
+  "maker": "Novation",
+  "learned": false,
+  "verified": false,
+  "sources": [
+    "https://fael-downloads-prod.focusrite.com/customer/prod/downloads/Launchpad%20Mini%20%5BMk3%5D%20User%20Guide%20English.pdf",
+    "https://static.frigolit.net/files/novation_launchpad_mk3_mini_-_programmers_reference_manual.pdf"
+  ],
+  "_notes": "Mode: User (Custom mode 3, factory default 'Lighting mode in Drum Rack layout'); press the User button, no SysEx needed. The 8x8 is four 4x4 drum-rack quadrants 16 notes apart, so the four quadrants are the four banks: bank 1 = bottom-left (36-51), bank 2 = top-left (52-67), bank 3 = bottom-right (68-83), bank 4 = top-right (84-99). Use the LPMiniMK3 MIDI port, not the DAW port. LEDs: static colour = note on channel 1, velocity from the mk3 palette. UNSURE: the docs show the note numbers but not the channel pads send on in Custom modes; channel 1 assumed. Top-row and side buttons are mode buttons in this mode and send nothing.",
+  "match": [
+    "LPMiniMK3 MIDI"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 1,
+      "note": 48
+    },
+    {
+      "ch": 1,
+      "note": 49
+    },
+    {
+      "ch": 1,
+      "note": 50
+    },
+    {
+      "ch": 1,
+      "note": 51
+    },
+    {
+      "ch": 1,
+      "note": 44
+    },
+    {
+      "ch": 1,
+      "note": 45
+    },
+    {
+      "ch": 1,
+      "note": 46
+    },
+    {
+      "ch": 1,
+      "note": 47
+    },
+    {
+      "ch": 1,
+      "note": 40
+    },
+    {
+      "ch": 1,
+      "note": 41
+    },
+    {
+      "ch": 1,
+      "note": 42
+    },
+    {
+      "ch": 1,
+      "note": 43
+    },
+    {
+      "ch": 1,
+      "note": 36
+    },
+    {
+      "ch": 1,
+      "note": 37
+    },
+    {
+      "ch": 1,
+      "note": 38
+    },
+    {
+      "ch": 1,
+      "note": 39
+    }
+  ],
+  "banks": {
+    "mode": "noteOffset",
+    "count": 4,
+    "offset": 16,
+    "select": []
+  },
+  "sides": [],
+  "controls": [],
+  "led": {
+    "type": "noteVelocity",
+    "ring": false,
+    "ch": 1,
+    "offVelocity": 0,
+    "palette": {
+      "off": 0,
+      "red": 5,
+      "orange": 9,
+      "amber": 96,
+      "gold": 13,
+      "lime": 17,
+      "green": 21,
+      "cyan": 37,
+      "blue": 45,
+      "purple": 49,
+      "pink": 53,
+      "white": 3
+    }
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  }
+}

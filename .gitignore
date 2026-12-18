@@ -1,0 +1,8 @@
+.build/
+*.app
+dist/
+.DS_Store
+ui/shots/
+fixtures/
+__pycache__/
+*.pyc

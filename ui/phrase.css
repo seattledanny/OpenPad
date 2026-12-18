@@ -1,0 +1,166 @@
+/* OpenPad v0.6 · Bar counter + phrases .
+ * Design tokens + --led-* + --accent only, plus the 8 section colours below (new tokens).
+ * Rule: every label is white or --text on a dark fill. No --text-faint text anywhere here. */
+
+/* ─── New tokens · djay section colours ───
+ * Muted "map" tones: none of them is lime (accent), green (playing) or a bright LED hue,
+ * so a section block never reads as "a pad is playing". White text on every fill ≥ 4.5:1. */
+:root {
+  --sec-intro:   #4a6fa5;   /* steel blue   */
+  --sec-verse:   #23787a;   /* deep teal    */
+  --sec-chorus:  #a8457f;   /* plum         */
+  --sec-drop:    #b8432e;   /* brick red    */
+  --sec-groove:  #6555c8;   /* indigo       */
+  --sec-outro:   #5a6475;   /* dusk grey    */
+  --sec-trim:    #85693a;   /* ochre        */
+  --sec-unknown: #3a3f4b;   /* = --border; used for unknown/other names */
+  --ph-tick-ms: 470ms;      /* one beat at 128 BPM. JS sets it to 60000/bpm on bpm change */
+}
+.sec-intro   { --sc: var(--sec-intro); }
+.sec-verse   { --sc: var(--sec-verse); }
+.sec-chorus  { --sc: var(--sec-chorus); }
+.sec-drop    { --sc: var(--sec-drop); }
+.sec-groove  { --sc: var(--sec-groove); }
+.sec-outro   { --sc: var(--sec-outro); }
+.sec-trim    { --sc: var(--sec-trim); }
+.sec-unknown { --sc: var(--sec-unknown); }
+
+/* ═══ 1. Phrase bar (.phbar) — its own strip right ABOVE the Now strip, Perform mode only ═══
+ * Why its own row: the Now strip is full (deck, title, BPM/key, pad chips). When .phbar shows,
+ * the Now strip drops its section pill and countdown pill (the phrase bar says both, better). */
+.phbar { display: none; align-items: center; gap: 14px; height: 46px; padding: 0 var(--space-24);
+  border-top: 1px solid var(--border); background: var(--bg-deep); }
+body[data-mode="perform"] .phbar:not([hidden]) { display: flex; }
+body.has-ph .nowbar .np-sec, body.has-ph .nowbar .np-pill { display: none; }
+
+.phbar > .eyebrow { flex: none; color: var(--text); }
+.ph-sep { flex: none; width: 1px; height: 26px; background: var(--border); }
+
+/* counter: "bar 3 of 8" */
+.ph-n { flex: none; display: inline-flex; align-items: baseline; gap: 5px; font: 12px/1 var(--font-sans); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ph-n b { font: 700 18px/1 var(--font-mono); color: var(--led-white); min-width: 1.3ch; text-align: right; display: inline-block; }
+.ph-n em { font: 12px/1 var(--font-mono); font-style: normal; color: var(--text); }
+
+/* meter: N segments (4/8/16). Done = light grey, current = accent, todo = outline. Seg 1 = phrase start notch (taller). */
+.ph-m { --segw: 12px; flex: none; display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+.ph-m[data-n="4"]  { --segw: 22px; }
+.ph-m[data-n="16"] { --segw: 6px; gap: 2px; }
+.ph-m i { width: var(--segw); height: 10px; border-radius: 2px; background: transparent; box-shadow: inset 0 0 0 1px var(--border-strong); }
+.ph-m i:first-child { height: 16px; }                                   /* phrase start notch */
+.ph-m i.on  { background: color-mix(in srgb, var(--led-white) 70%, var(--bg-deep)); box-shadow: none; }
+.ph-m i.now { background: var(--accent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 70%, transparent); }
+
+/* NOW → NEXT tags + "in 3 bars" */
+.ph-secs { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.ph-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-sm);
+  font: 700 10.5px/1 var(--font-sans); letter-spacing: 1px; text-transform: uppercase; color: #fff; background: var(--sc, var(--sec-unknown)); white-space: nowrap; }
+.ph-tag.nx { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--sc) 62%, var(--bg-deep)) 0 5px, color-mix(in srgb, var(--sc) 36%, var(--bg-deep)) 5px 10px);
+  box-shadow: inset 0 0 0 1.5px var(--sc); }
+.ph-arrow { color: var(--text); font: 13px/1 var(--font-sans); }
+.ph-in { flex: none; font: 12px/1 var(--font-mono); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ph-in b { font-weight: 700; color: var(--led-white); }
+
+/* Link only: "next phrase in 6 bars" + hint chip */
+.ph-hint { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-strong); font: 11.5px/1.2 var(--font-sans); color: var(--text); white-space: nowrap; }
+.ph-hint svg { width: 13px; height: 13px; flex: none; }
+
+/* timeline: 8-bar blocks. Fills the rest of the bar, capped so blocks stay readable, never stretched silly. */
+.ph-tl { flex: 1 1 0; min-width: 300px; max-width: 760px; margin-left: auto; display: flex; gap: 3px; height: 28px; }
+.ph-blk { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 8px;
+  border-radius: 5px; overflow: hidden; white-space: nowrap; }
+.ph-blk b { font: 700 10px/1 var(--font-sans); letter-spacing: .9px; text-transform: uppercase; color: #fff; overflow: hidden; text-overflow: ellipsis; }
+.ph-blk em { margin-left: auto; font: 10px/1 var(--font-mono); font-style: normal; color: #fff; opacity: .85; font-variant-numeric: tabular-nums; }
+/* states */
+.ph-blk[data-st="past"]    { background: color-mix(in srgb, var(--sc) 42%, var(--bg-deep)); }
+.ph-blk[data-st="past"] b, .ph-blk[data-st="past"] em { color: #e3e6ec; }
+.ph-blk[data-st="now"]     { background: var(--sc, var(--sec-unknown)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #fff 55%, var(--sc)); }
+.ph-blk[data-st="next"]    { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--sc) 62%, var(--bg-deep)) 0 6px, color-mix(in srgb, var(--sc) 36%, var(--bg-deep)) 6px 12px);
+                             box-shadow: inset 0 0 0 1.5px var(--sc); }
+.ph-blk[data-st="seen"]    { background: color-mix(in srgb, var(--sc) 26%, var(--bg-deep)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc) 70%, transparent); }
+.ph-blk[data-st="unknown"] { background: var(--bg); box-shadow: inset 0 0 0 1px var(--border-strong); background-image: none; }
+.ph-blk[data-st="unknown"] b { color: var(--text); letter-spacing: 0; }
+/* a 16-bar section = 2 joined blocks: no gap, square seam, label only on the first */
+.ph-blk.cont { margin-left: -3px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.ph-blk.cont::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: rgba(255,255,255,.22); }
+.ph-blk:has(+ .cont) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ph-blk.cont b { display: none; }
+/* play-head inside the "now" block: --p = 0..1 through the 8 bars */
+.ph-head { position: absolute; top: 0; bottom: 0; left: calc(var(--p, 0) * 100%); width: 2px; margin-left: -1px; background: #fff;
+  box-shadow: 0 0 6px rgba(255,255,255,.9); pointer-events: none; }
+.ph-blk[data-st="now"] .ph-done { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: rgba(0,0,0,.18); pointer-events: none; }
+.ph-head { z-index: 1; }
+.ph-blk > b, .ph-blk > em { position: relative; z-index: 2; text-shadow: 0 0 3px rgba(0,0,0,.6); }
+
+/* last bar before the next section: accent countdown + pulse on each beat (--pk 1→0, same driver as v0.4 .np-pill.last) */
+.phbar { --pk: 0; }
+.phbar.last .ph-in, .phbar.last .ph-in b { color: var(--accent); }
+.phbar.last .ph-tag.nx, .phbar.last .ph-blk[data-st="next"] { box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 calc(var(--pk) * 10px) calc(var(--pk) * 2px) color-mix(in srgb, var(--accent) 60%, transparent); }
+.phbar.near .ph-in b { color: var(--accent); }
+
+/* ─── Downbeat ticks ───
+ * Bar tick (beat 1 of every bar): the new current segment pops.  .ph-m i.now.pop  (JS adds .pop for one frame chain)
+ * PHRASE downbeat (bar 1 beat 1 = the stronger tick): whole meter flashes white, counter number scales, a lime ring
+ * sweeps the meter, the "now" timeline block flashes. One beat long (--ph-tick-ms). JS: remove + reflow + add .tick. */
+@keyframes ph-pop   { from { transform: scaleY(1.6); } to { transform: scaleY(1); } }
+@keyframes ph-flash { 0% { background: #fff; box-shadow: 0 0 10px 2px rgba(255,255,255,.95); } 100% { } }
+@keyframes ph-num   { 0% { transform: scale(1.35); color: var(--accent); text-shadow: 0 0 12px var(--accent); } 100% { transform: scale(1); } }
+@keyframes ph-ring  { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 90%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes ph-blkf  { 0% { filter: brightness(1.8); } 100% { filter: none; } }
+.ph-m i.now.pop { animation: ph-pop 180ms var(--ease-out-quart, ease-out); transform-origin: bottom; }
+.ph-m.tick i { animation: ph-flash var(--ph-tick-ms) ease-out; }
+.ph-m.tick { border-radius: 4px; animation: ph-ring var(--ph-tick-ms) ease-out; }
+.ph-n.tick b { animation: ph-num var(--ph-tick-ms) var(--ease-out-quart, ease-out); }
+.ph-tl.tick .ph-blk[data-st="now"] { animation: ph-blkf var(--ph-tick-ms) ease-out; }
+/* frozen peak frame for screenshots */
+.ph-peak .ph-m i { background: #fff; box-shadow: 0 0 10px 2px rgba(255,255,255,.95); }
+.ph-peak .ph-m { border-radius: 4px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 45%, transparent); }
+.ph-peak .ph-n b { transform: scale(1.2); color: var(--accent); text-shadow: 0 0 12px var(--accent); }
+.ph-peak .ph-blk[data-st="now"] { filter: brightness(1.45); }
+
+/* ═══ 2. Pad: phrase counter on a playing pad (replaces the v0.4 "3/4 ●●●●" loop counter when live sends ph/phOf) ═══
+ * Same pill slot (.bc, top-right of the pad). Loop position stays on the ring arc (.prog). */
+.pad > span.bc.ph { gap: 2px; padding: 0 7px 0 8px; right: -26px; }
+.pad .bc.ph b { margin-right: 4px; }
+.pad .bc.ph i { width: 4px; height: 9px; border-radius: 1.5px; background: color-mix(in srgb, var(--text) 22%, transparent); }
+.pad .bc.ph i:first-of-type { height: 13px; }                    /* phrase start notch */
+.pad .bc.ph[data-n="4"] i { width: 7px; }
+.pad .bc.ph[data-n="16"] i { width: 2px; gap: 1px; }
+.pad .bc.ph[data-n="16"] { gap: 1.5px; right: -34px; }
+.pad .bc.ph i.on  { background: color-mix(in srgb, var(--led-white) 70%, var(--bg-deep)); }
+.pad .bc.ph i.now { background: var(--accent); box-shadow: 0 0 5px var(--accent); }
+.pad .bc.ph i:first-of-type.now { background: var(--accent); }   /* v0.4 made dot 1 white; on the phrase meter the notch already marks it */
+.pad .bc.ph.tick { animation: ph-pill var(--ph-tick-ms) ease-out; }
+.pad .bc.ph.tick i { animation: ph-flash var(--ph-tick-ms) ease-out; }
+@keyframes ph-pill { 0% { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.5), 0 0 14px 3px rgba(255,255,255,.8); } 100% { } }
+.ph-peak .pad .bc.ph { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.5), 0 0 14px 3px rgba(255,255,255,.8); }
+.ph-peak .pad .bc.ph i { background: #fff; }
+
+/* queued on the phrase: dashed pill "phrase · 6" (title = "Starts on the phrase · 6 bars") */
+.pad > span.qph { display: none; position: absolute; top: -8px; right: -30px; height: 24px; padding: 0 9px; border-radius: var(--radius-pill); z-index: 3;
+  align-items: center; gap: 5px; background: var(--bg-deep); border: 1.5px dashed var(--c); box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  font: 600 10.5px/1 var(--font-sans); letter-spacing: .4px; color: var(--text); white-space: nowrap; }
+.pad > span.qph.on { display: inline-flex; }
+.pad .qph b { font: 700 11px/1 var(--font-mono); color: var(--led-white); }
+.pad .qph.last b { color: var(--accent); }                       /* last bar before it starts */
+
+/* Now strip chip text for a queued-on-phrase pad: reuse .chip.st-queued, em = "starts on the phrase · 6 bars" (accent, already styled). */
+
+/* ═══ 3. Pad panel rows ═══ */
+.seg.full.five button { letter-spacing: .4px; padding: 7px 2px; font-size: 10.5px; }
+.row .seg button .gl { font-weight: 500; letter-spacing: 0; text-transform: none; }  /* "(8)" in Global (8) */
+
+/* ═══ 4. Screen mirror of phrase rings (§6) — only when config.phrase.rings ═══
+ * Idle pads in slot order 0..15 with slot < fill show a white ring at the dim-plus level. Downbeat: every idle ring flashes white. */
+.rig.phrings .pad.st-loaded.phf .glow, .rig.phrings .pad.st-empty.phf .glow { background: var(--led-white); opacity: 1; box-shadow: 0 0 0 1.5px rgba(20,24,32,.35), 0 0 10px 2px rgba(255,255,255,.9); }
+.rig.phrings.tick .pad.st-loaded .glow, .rig.phrings.tick .pad.st-empty .glow { animation: ph-ring-led var(--ph-tick-ms) ease-out; }
+@keyframes ph-ring-led { 0% { background: #fff; opacity: 1; box-shadow: 0 0 22px 5px rgba(255,255,255,.9); } 100% { } }
+
+/* ═══ 5. Sync popover: Phrases section (sits right after "Drop countdown") ═══ */
+.sy-sec .seg.sy-bars { width: 150px; margin-left: auto; }
+.sy-sec .seg.sy-bars button { padding: 5px 4px; flex: 1; }
+
+/* ═══ Phrase ring fixes ═══ */
+body.has-ph .toast.t-low { bottom: 122px; }                                     /* 1: toast clears the phrase timeline */
+.nowbar .chip.st-queued, .nowbar .chip.st-stopping { order: -1; }            /* 3: waiting chips first, never cut off */
+@media (max-width: 1300px) { .sync-wrap .clock .bb { display: none; } }       /* 4: no half-cut bar number in the top bar (big counter shows it) */

@@ -1,0 +1,771 @@
+{
+  "audio": {
+    "_target": "e.g. a 4-out interface: spare outs 3/4 = channels [3,4]",
+    "channels": [
+      1,
+      2
+    ],
+    "deviceUID": ""
+  },
+  "devices": [
+    {
+      "banks": [
+        {
+          "color": "gold",
+          "n": 1,
+          "name": "Sound board",
+          "pads": [
+            {
+              "anim": "Flash on hit",
+              "choke": "Horns",
+              "color": "gold",
+              "file": "samples/airhorn.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Air horn",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "orange",
+              "file": "samples/rewind.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Rewind",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "gold",
+              "file": "samples/crowd.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Crowd cheer",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "choke": "Horns",
+              "color": "red",
+              "file": "samples/siren.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Siren",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "cyan",
+              "file": "samples/laser.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Laser",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "orange",
+              "file": "samples/scratch.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Scratch",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "red",
+              "file": "samples/impact.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Drop impact",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "gold",
+              "file": "samples/bell.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Bell",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "gold",
+              "file": "samples/noise.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Make some noise",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "white",
+              "file": "samples/clap.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Clap",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "purple",
+              "file": "samples/riser.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Riser",
+              "play": "Hold",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "red",
+              "file": "samples/count.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Countdown",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "cyan",
+              "file": "samples/whoosh.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Whoosh",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "white",
+              "file": "samples/kick.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Kick",
+              "play": "One-shot",
+              "startOn": "Beat",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "blue",
+              "file": "samples/sub.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Sub drop",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Flash on hit",
+              "color": "red",
+              "file": "samples/shot.wav",
+              "idle": 35,
+              "loopBars": 0,
+              "name": "Gun shot",
+              "play": "One-shot",
+              "startOn": "Now",
+              "type": "sound",
+              "volume": 80
+            }
+          ]
+        },
+        {
+          "color": "purple",
+          "n": 2,
+          "name": "Live remix",
+          "pads": [
+            {
+              "anim": "Pulse to beat",
+              "color": "purple",
+              "file": "samples/loop-drums.wav",
+              "idle": 35,
+              "loopBars": 4,
+              "name": "Loop drums",
+              "play": "Toggle",
+              "startOn": "Bar",
+              "stopOn": "Bar",
+              "type": "sound",
+              "volume": 80
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "blue",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "Auto loop 4 beats"
+                },
+                "serato": {
+                  "action": "Auto loop 4 beats"
+                }
+              },
+              "idle": 35,
+              "name": "Auto loop 4",
+              "press": "Toggle",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "blue",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "Auto loop 8 beats"
+                },
+                "serato": {
+                  "action": "Auto loop 8 beats"
+                }
+              },
+              "idle": 35,
+              "name": "Auto loop 8",
+              "press": "Toggle",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "cyan",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "Loop roll 1/8"
+                },
+                "serato": {
+                  "action": "Loop roll 1/8"
+                }
+              },
+              "idle": 35,
+              "name": "Roll 1/8",
+              "press": "Hold",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "cyan",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "Loop roll 1/4"
+                },
+                "serato": {
+                  "action": "Loop roll 1/4"
+                }
+              },
+              "idle": 35,
+              "name": "Roll 1/4",
+              "press": "Hold",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "cyan",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "Loop roll 1/2"
+                },
+                "serato": {
+                  "action": "Loop roll 1/2"
+                }
+              },
+              "idle": 35,
+              "name": "Roll 1/2",
+              "press": "Hold",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "cyan",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "Loop roll 1 beat"
+                },
+                "serato": {
+                  "action": "Loop roll 1 beat"
+                }
+              },
+              "idle": 35,
+              "name": "Roll 1",
+              "press": "Hold",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "green",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "Hot cue 1"
+                },
+                "serato": {
+                  "action": "Hot cue 1"
+                }
+              },
+              "idle": 35,
+              "name": "Cue 1",
+              "press": "Tap",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "green",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "Hot cue 2"
+                },
+                "serato": {
+                  "action": "Hot cue 2"
+                }
+              },
+              "idle": 35,
+              "name": "Cue 2",
+              "press": "Tap",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "orange",
+              "deck": "Both",
+              "dj": {
+                "djay": {
+                  "action": "FX 1 Echo"
+                },
+                "serato": {
+                  "action": "FX 1 Echo"
+                }
+              },
+              "idle": 35,
+              "name": "Echo out",
+              "press": "Hold",
+              "type": "dj"
+            },
+            {
+              "anim": "Solid",
+              "color": "red",
+              "idle": 35,
+              "name": "Stop all",
+              "type": "stop"
+            }
+          ]
+        },
+        {
+          "color": "amber",
+          "n": 3,
+          "name": "Lights",
+          "pads": [
+            {
+              "anim": "Breathe",
+              "color": "amber",
+              "idle": 35,
+              "look": "Candle Light",
+              "memo": "",
+              "name": "Candle Light",
+              "press": "Latch",
+              "type": "lights"
+            },
+            {
+              "anim": "Breathe",
+              "color": "pink",
+              "idle": 35,
+              "look": "Rose Light",
+              "memo": "",
+              "name": "Rose Light",
+              "press": "Latch",
+              "type": "lights"
+            },
+            {
+              "anim": "Breathe",
+              "color": "white",
+              "idle": 35,
+              "look": "WHITE",
+              "memo": "Group photos",
+              "name": "WHITE",
+              "press": "Latch",
+              "type": "lights"
+            },
+            {
+              "anim": "Solid",
+              "color": "cyan",
+              "idle": 35,
+              "look": "Back to auto",
+              "memo": "",
+              "name": "Back to auto",
+              "press": "Tap",
+              "type": "lights"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            }
+          ]
+        },
+        {
+          "color": "white",
+          "n": 4,
+          "name": "Shortcuts",
+          "pads": [
+            {
+              "anim": "Solid",
+              "app": "Serato DJ Pro",
+              "color": "red",
+              "idle": 35,
+              "keys": [
+                "⌘",
+                "R"
+              ],
+              "name": "Record mix",
+              "press": "Tap",
+              "type": "key"
+            },
+            {
+              "anim": "Solid",
+              "app": "Serato DJ Pro",
+              "color": "white",
+              "idle": 35,
+              "keys": [
+                "⇧",
+                "S"
+              ],
+              "name": "Sync on/off",
+              "press": "Tap",
+              "type": "key"
+            },
+            {
+              "anim": "Solid",
+              "app": "Serato DJ Pro",
+              "color": "white",
+              "idle": 35,
+              "keys": [
+                "⌘",
+                "F"
+              ],
+              "name": "Find track",
+              "press": "Tap",
+              "type": "key"
+            },
+            {
+              "anim": "Solid",
+              "app": "macOS",
+              "color": "white",
+              "idle": 35,
+              "keys": [
+                "⌘",
+                "⇧",
+                "4"
+              ],
+              "name": "Screenshot",
+              "press": "Tap",
+              "type": "key"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            },
+            {
+              "anim": "Solid",
+              "color": "off",
+              "idle": 0,
+              "name": "Empty",
+              "type": "empty"
+            }
+          ]
+        }
+      ],
+      "id": "mf3d",
+      "ledLevels": {
+        "bright": 33,
+        "dim": 22
+      },
+      "ledMap": {},
+      "name": "Midi Fighter 3D",
+      "outBase": 0,
+      "profile": "mf3d",
+      "sides": {
+        "left-0": {
+          "job": "tilt",
+          "name": "Tilt hold",
+          "parked": true,
+          "press": "Hold",
+          "what": "Hold to let tilt bend the pad you press (tilt is parked)"
+        },
+        "left-1": {
+          "job": "shift",
+          "name": "Shift",
+          "press": "Hold",
+          "what": "Hold for each pad's second job"
+        },
+        "left-2": {
+          "job": "stopAll",
+          "name": "Stop all",
+          "press": "Tap",
+          "what": "Stops every loop and sound we're playing"
+        },
+        "right-0": {
+          "job": "tapTempo",
+          "name": "Tap tempo",
+          "press": "Tap",
+          "what": "Tap to set BPM when Link has no peers"
+        },
+        "right-1": {
+          "job": "midi",
+          "name": "Strobe",
+          "press": "Hold",
+          "what": "SoundSwitch strobe while held"
+        },
+        "right-2": {
+          "job": "midi",
+          "name": "Blackout",
+          "press": "Toggle",
+          "what": "SoundSwitch blackout, tap again to undo"
+        }
+      }
+    }
+  ],
+  "djApp": "serato",
+  "link": {
+    "enabled": true,
+    "quantum": 4,
+    "startTempo": 120
+  },
+  "midiOut": {
+    "djChannel": 1,
+    "lightsChannel": 2,
+    "portName": "OpenPad Out",
+    "sideChannel": 3
+  },
+  "schema": 2,
+  "ui": {
+    "device": "mf3d"
+  }
+}

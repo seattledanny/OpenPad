@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "mapping",
+  "name": "Party buttons",
+  "author": "OpenPad",
+  "description": "Side buttons for a party set: shift, stop all, tap tempo and next bank.",
+  "created": "2026-12-18",
+  "app": "OpenPad 0.8.0",
+  "device": "mf3d",
+  "sides": {
+    "left-0": {
+      "job": "none",
+      "name": "Not used",
+      "press": "Tap"
+    },
+    "left-1": {
+      "job": "shift",
+      "name": "Shift",
+      "press": "Hold"
+    },
+    "left-2": {
+      "job": "stopAll",
+      "name": "Stop all",
+      "press": "Tap"
+    },
+    "right-0": {
+      "job": "tapTempo",
+      "name": "Tap tempo",
+      "press": "Tap"
+    },
+    "right-1": {
+      "job": "bankNext",
+      "name": "Next bank",
+      "press": "Tap"
+    },
+    "right-2": {
+      "job": "midi",
+      "name": "Send to DJ app",
+      "press": "Hold"
+    }
+  },
+  "controls": {}
+}

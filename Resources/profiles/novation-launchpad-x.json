@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "device",
+  "id": "novation-launchpad-x",
+  "name": "Novation Launchpad X",
+  "maker": "Novation",
+  "learned": false,
+  "verified": false,
+  "sources": [
+    "https://fael-downloads-prod.focusrite.com/customer/test/s3fs-public/downloads/Launchpad%20X%20-%20Programmers%20Reference%20Manual.pdf"
+  ],
+  "_notes": "Mode: Custom mode 3 (factory default 'Lighting mode in Drum Rack layout'); pick it from the Custom button, no SysEx needed. Four 4x4 drum-rack quadrants 16 notes apart = four banks: bank 1 = bottom-left (36-51), bank 2 = top-left (52-67), bank 3 = bottom-right (68-83), bank 4 = top-right (84-99). Use the LPX MIDI port, not LPX DAW. LEDs: static colour = note on channel 1, velocity from the mk3 palette. UNSURE: the reference shows the note numbers but not the channel pads send on in Custom modes; channel 1 assumed.",
+  "match": [
+    "LPX MIDI"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 1,
+      "note": 48
+    },
+    {
+      "ch": 1,
+      "note": 49
+    },
+    {
+      "ch": 1,
+      "note": 50
+    },
+    {
+      "ch": 1,
+      "note": 51
+    },
+    {
+      "ch": 1,
+      "note": 44
+    },
+    {
+      "ch": 1,
+      "note": 45
+    },
+    {
+      "ch": 1,
+      "note": 46
+    },
+    {
+      "ch": 1,
+      "note": 47
+    },
+    {
+      "ch": 1,
+      "note": 40
+    },
+    {
+      "ch": 1,
+      "note": 41
+    },
+    {
+      "ch": 1,
+      "note": 42
+    },
+    {
+      "ch": 1,
+      "note": 43
+    },
+    {
+      "ch": 1,
+      "note": 36
+    },
+    {
+      "ch": 1,
+      "note": 37
+    },
+    {
+      "ch": 1,
+      "note": 38
+    },
+    {
+      "ch": 1,
+      "note": 39
+    }
+  ],
+  "banks": {
+    "mode": "noteOffset",
+    "count": 4,
+    "offset": 16,
+    "select": []
+  },
+  "sides": [],
+  "controls": [],
+  "led": {
+    "type": "noteVelocity",
+    "ring": false,
+    "ch": 1,
+    "offVelocity": 0,
+    "palette": {
+      "off": 0,
+      "red": 5,
+      "orange": 9,
+      "amber": 96,
+      "gold": 13,
+      "lime": 17,
+      "green": 21,
+      "cyan": 37,
+      "blue": 45,
+      "purple": 49,
+      "pink": 53,
+      "white": 3
+    }
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  }
+}

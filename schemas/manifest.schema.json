@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/seattledanny/OpenPad/blob/main/schemas/manifest.schema.json",
+  "title": "OpenPad .openpad manifest",
+  "description": "manifest.json at the root of a .openpad file (a zip). Next to it: the item JSON and, only if hasSounds, a sounds/ folder.",
+  "type": "object",
+  "required": [
+    "schema",
+    "format",
+    "kind",
+    "name",
+    "item",
+    "hasSounds"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "format": {
+      "const": "openpad"
+    },
+    "kind": {
+      "enum": [
+        "device",
+        "mapping",
+        "layout"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "item": {
+      "enum": [
+        "device.json",
+        "mapping.json",
+        "layout.json"
+      ]
+    },
+    "sounds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^sounds/[^/\\\\.][^/\\\\]{0,199}$"
+      }
+    },
+    "hasSounds": {
+      "type": "boolean"
+    },
+    "app": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ][0-9:.]+(Z|[+-]\\d{2}:?\\d{2})?)?$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "device"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "item": {
+            "const": "device.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "mapping"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "item": {
+            "const": "mapping.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "layout"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "item": {
+            "const": "layout.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "hasSounds": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sounds": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "hasSounds": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sounds"
+        ],
+        "properties": {
+          "sounds": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

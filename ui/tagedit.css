@@ -1,0 +1,78 @@
+/* OpenPad v0.7 · Tag editor: a sheet that rises from the bottom of the Library (Load mode).
+ * Linked after search.css.
+ * auto field = dashed (the auto-tagger filled it) · user's field = solid. Per FIELD, from t.auto / t.user. */
+
+.te { flex: none; max-height: 66%; display: flex; flex-direction: column; background: var(--bg-elevated); border-top: 1px solid var(--border-strong); box-shadow: 0 -12px 28px rgba(0,0,0,.35); }
+.te[hidden] { display: none; }
+.te-head { display: flex; align-items: flex-start; gap: 8px; padding: 12px var(--space-16) 8px; }
+.te-head .te-ttl { min-width: 0; flex: 1; }
+.te-head .eyebrow { color: var(--text-dim); display: flex; gap: 6px; align-items: center; }
+.te-head .eyebrow svg { width: 11px; height: 11px; flex: none; }
+.te-head h3 { margin: 3px 0 2px; font: var(--wght-medium) 15px/1.25 var(--font-sans); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.te-file { font: 10.5px var(--font-mono); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.te-x { width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--radius-sm); color: var(--text-dim); flex: none; }
+.te-x:hover { color: var(--text); background: var(--wash-row-hover); }
+.te-x svg { width: 15px; height: 15px; }
+
+.te-body { overflow: auto; padding: 2px var(--space-16) 10px; display: flex; flex-direction: column; gap: 7px; }
+.te-row { display: grid; grid-template-columns: 68px 1fr; gap: 8px; align-items: start; }
+.te-row > label { padding-top: 7px; font: 600 10px/1.2 var(--font-sans); letter-spacing: .4px; text-transform: uppercase; color: var(--text-dim); display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+.te-auto { display: inline-flex; color: var(--accent); }                 /* spark after the label = this field was filled by auto-tag */
+.te-auto svg { width: 10px; height: 10px; }
+
+/* text values (name, source, company, said) */
+.te-in { width: 100%; min-height: 28px; padding: 5px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg); font: 12.5px/1.35 var(--font-sans); color: var(--text); resize: none; }
+.te-in:focus { outline: none; border-color: var(--accent); }
+.te-row.auto .te-in { border-style: dashed; }
+.te-in.said { min-height: 28px; height: 28px; }   /* grows to 3 lines while typing */
+.te-in::placeholder { color: var(--text-dim); }
+.te-note { grid-column: 2; margin-top: -4px; font: 10.5px var(--font-mono); color: var(--text-dim); }
+
+/* chips (type, tags, use) */
+.te-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 28px; }
+.tc { height: 22px; display: inline-flex; align-items: center; gap: 2px; padding: 0 3px 0 7px; border-radius: var(--radius-lg); border: 1px solid var(--border-strong); background: var(--bg); font: 11.5px/1 var(--font-sans); color: var(--text); white-space: nowrap; }
+.tc .x { width: 14px; height: 14px; display: grid; place-items: center; border-radius: 50%; color: var(--text-dim); }
+.tc .x:hover { color: var(--text); background: var(--border); }
+.tc .x svg { width: 9px; height: 9px; }
+.te-row.auto .tc { border-style: dashed; background: none; }
+.tc.one { padding-right: 8px; }                                    /* type: a single chip, click → type list */
+.tc.one::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid var(--text-dim); border-bottom: 1.5px solid var(--text-dim); transform: rotate(45deg) translateY(-2px); margin-left: 2px; }
+.tc-add { height: 22px; min-width: 48px; flex: 1; padding: 0 6px; border: none; background: none; font: 12px var(--font-sans); color: var(--text); }
+.tc-add::placeholder { color: var(--text-dim); }
+.tc-add:focus { outline: none; }
+/* use: suggestions from the vocabulary, not yet on (click to add) */
+.tc.sug { border-style: dotted; color: var(--text-dim); padding-right: 7px; background: none; }
+.tc.sug::before { content: "+"; color: var(--text-dim); }
+.tc.sug:hover { color: var(--text); border-color: var(--accent); }
+
+/* foot */
+.te-foot { display: flex; align-items: center; gap: 8px; padding: 10px var(--space-16); border-top: 1px solid var(--border); }
+.te-foot .btn { padding: 6px 12px; font-size: 12.5px; }
+.te-foot .btn svg { width: 14px; height: 14px; }
+.te-foot .te-st { font: 11px var(--font-mono); color: var(--text-dim); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.te-foot .te-st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
+.te-foot .te-st.dirty { color: var(--text); }
+.te-foot .te-st.dirty::before { background: var(--warm); }
+.te-foot .te-st.busy::before { background: none; width: 9px; height: 9px; border: 1.5px solid var(--border-strong); border-top-color: var(--accent); animation: lib-spin .9s linear infinite; }
+.te-foot .primary { margin-left: auto; }
+
+/* legend in the head: what dashed means */
+.te-legend { margin-top: 5px; display: flex; gap: 10px; font: 10.5px var(--font-mono); color: var(--text-dim); }
+.te-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.te-legend i { width: 14px; height: 9px; border-radius: 4px; border: 1px solid var(--text-dim); }
+.te-legend i.d { border-style: dashed; }
+.te-legend svg { width: 10px; height: 10px; color: var(--accent); }
+/* while the sheet is open, the chip + saved rows fold away so the list keeps room */
+.lib.te-open .sr-chips, .lib.te-open .sr-saved { display: none; }
+
+/* ── Build additions ── */
+.te-typewrap { position: relative; }
+.te-types.devmenu { position: static; width: 100%; max-height: 180px; overflow: auto; padding: 4px; margin-top: 4px; box-shadow: none; }
+.te-types .dm-item { padding: 5px 8px; }
+.te-types .dm-item b { font-size: 12px; }
+.te-types .dm-item.on { background: var(--wash-accent-soft); }
+.te-other { flex: 1; }
+.te-foot .btn:disabled { opacity: .5; cursor: default; }
+.te-chips .tc-add { min-width: 76px; }
+.te-ro { padding: 6px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px; line-height: 1.4; color: var(--text); }
+.te-in[readonly] { border-style: solid; color: var(--text-dim); }

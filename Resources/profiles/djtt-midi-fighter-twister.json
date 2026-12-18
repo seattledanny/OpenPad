@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "kind": "device",
+  "id": "djtt-midi-fighter-twister",
+  "name": "Midi Fighter Twister",
+  "maker": "DJ TechTools",
+  "learned": false,
+  "verified": false,
+  "sources": [
+    "https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Twister+User+Guide.pdf",
+    "https://www.kyohritsu.com/eclib/PROD/MANUAL/mft.pdf"
+  ],
+  "_notes": "Factory settings. Pads = the 16 encoder push switches (CC, channel 2, CC 0-15 in bank 1, +16 per bank), encoder 1 top-left in reading order. 4 hardware banks, 16 apart. Bank change: newer guide (Appendix 1 + 'Bank Change CCs') = channel 4 CC 0-3; the old English guide v1.01 said notes 0-3 on the same channel (older firmware). Controls = the 16 encoders (channel 1, CC 0-15 in bank 1, +16 per bank) and the 6 side buttons (channel 4, CC 8-13 in bank 1, +6 per bank while 'Bank Side Buttons' is on). Factory: middle-left = previous bank, middle-right = next bank, so those two send no MIDI. LEDs off in OpenPad: the RGB segment takes a hue value on channel 2 but value 0 means 'inactive colour', not off.",
+  "match": [
+    "Midi Fighter Twister"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 2,
+      "cc": 0
+    },
+    {
+      "ch": 2,
+      "cc": 1
+    },
+    {
+      "ch": 2,
+      "cc": 2
+    },
+    {
+      "ch": 2,
+      "cc": 3
+    },
+    {
+      "ch": 2,
+      "cc": 4
+    },
+    {
+      "ch": 2,
+      "cc": 5
+    },
+    {
+      "ch": 2,
+      "cc": 6
+    },
+    {
+      "ch": 2,
+      "cc": 7
+    },
+    {
+      "ch": 2,
+      "cc": 8
+    },
+    {
+      "ch": 2,
+      "cc": 9
+    },
+    {
+      "ch": 2,
+      "cc": 10
+    },
+    {
+      "ch": 2,
+      "cc": 11
+    },
+    {
+      "ch": 2,
+      "cc": 12
+    },
+    {
+      "ch": 2,
+      "cc": 13
+    },
+    {
+      "ch": 2,
+      "cc": 14
+    },
+    {
+      "ch": 2,
+      "cc": 15
+    }
+  ],
+  "banks": {
+    "mode": "noteOffset",
+    "count": 4,
+    "offset": 16,
+    "select": [
+      {
+        "ch": 4,
+        "cc": 0,
+        "bank": 1
+      },
+      {
+        "ch": 4,
+        "cc": 1,
+        "bank": 2
+      },
+      {
+        "ch": 4,
+        "cc": 2,
+        "bank": 3
+      },
+      {
+        "ch": 4,
+        "cc": 3,
+        "bank": 4
+      }
+    ]
+  },
+  "sides": [],
+  "controls": [
+    {
+      "key": "encoder-1",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 0,
+      "label": "E1"
+    },
+    {
+      "key": "encoder-2",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 1,
+      "label": "E2"
+    },
+    {
+      "key": "encoder-3",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 2,
+      "label": "E3"
+    },
+    {
+      "key": "encoder-4",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 3,
+      "label": "E4"
+    },
+    {
+      "key": "encoder-5",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 4,
+      "label": "E5"
+    },
+    {
+      "key": "encoder-6",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 5,
+      "label": "E6"
+    },
+    {
+      "key": "encoder-7",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 6,
+      "label": "E7"
+    },
+    {
+      "key": "encoder-8",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 7,
+      "label": "E8"
+    },
+    {
+      "key": "encoder-9",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 8,
+      "label": "E9"
+    },
+    {
+      "key": "encoder-10",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 9,
+      "label": "E10"
+    },
+    {
+      "key": "encoder-11",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 10,
+      "label": "E11"
+    },
+    {
+      "key": "encoder-12",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 11,
+      "label": "E12"
+    },
+    {
+      "key": "encoder-13",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 12,
+      "label": "E13"
+    },
+    {
+      "key": "encoder-14",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 13,
+      "label": "E14"
+    },
+    {
+      "key": "encoder-15",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 14,
+      "label": "E15"
+    },
+    {
+      "key": "encoder-16",
+      "kind": "encoder",
+      "ch": 1,
+      "cc": 15,
+      "label": "E16"
+    },
+    {
+      "key": "left-0",
+      "kind": "button",
+      "ch": 4,
+      "cc": 8,
+      "label": "Left 1"
+    },
+    {
+      "key": "left-1",
+      "kind": "button",
+      "ch": 4,
+      "cc": 9,
+      "label": "Left 2"
+    },
+    {
+      "key": "left-2",
+      "kind": "button",
+      "ch": 4,
+      "cc": 10,
+      "label": "Left 3"
+    },
+    {
+      "key": "right-0",
+      "kind": "button",
+      "ch": 4,
+      "cc": 11,
+      "label": "Right 1"
+    },
+    {
+      "key": "right-1",
+      "kind": "button",
+      "ch": 4,
+      "cc": 12,
+      "label": "Right 2"
+    },
+    {
+      "key": "right-2",
+      "kind": "button",
+      "ch": 4,
+      "cc": 13,
+      "label": "Right 3"
+    }
+  ],
+  "led": {
+    "type": "none",
+    "ring": false
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  }
+}

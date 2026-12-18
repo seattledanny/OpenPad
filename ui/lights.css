@@ -1,0 +1,68 @@
+/* v0.9 Lights tab: the on-screen controller shows the light show; the right panel picks and tunes it. */
+.lx-panel { display: none; }
+body[data-mode="lights"] .main,
+[data-f~="browser"] body[data-mode="lights"] .main,
+body[data-mode="lights"][data-f~="browser"] .main { grid-template-columns: minmax(0,1fr) 392px; }
+body[data-mode="lights"] .lib, body[data-mode="lights"] .panel { display: none; }
+body[data-mode="lights"] .lx-panel { display: flex; flex-direction: column; min-height: 0; background: var(--bg-card); border-left: 1px solid var(--border); }
+body[data-mode="lights"] .monitor, body[data-mode="lights"] .drawer-tabs, body[data-mode="lights"] .mixer, body[data-mode="lights"] .perf-bar { display: none !important; }
+body[data-mode="lights"] .nowbar { display: flex; }
+body[data-mode="lights"] .lock { display: none; }
+body[data-mode="lights"] .pad:not(.empty) { cursor: pointer; }
+body[data-mode="lights"] .pad.empty::before { display: none; }
+body[data-mode="lights"] .pad.sel::after { display: none; }
+
+/* the show on the pads: --lx = colour at full strength, --lv = level 0..1 */
+body[data-mode="lights"] .rig .pad .glow {
+  /* LEDs look bright even at low levels: lift the low end so a 30% pad still reads as lit on screen */
+  --lvs: min(1, calc(var(--lv, 0) * 1.7));
+  /* dim toward an unlit ring, not toward the white body (opacity would go pastel) */
+  background: color-mix(in srgb, var(--lx, #000) calc(var(--lvs) * 100%), #3a3f4b) !important; opacity: 1 !important; animation: none !important; transition: none !important;
+  box-shadow: 0 0 calc(4px + var(--lvs) * 30px) calc(var(--lvs) * 9px) color-mix(in srgb, var(--lx, #000) calc(var(--lvs) * 80%), transparent) !important;
+}
+body[data-mode="lights"] .rig .pad .cap { background: radial-gradient(circle at 38% 32%, #fff, color-mix(in srgb, var(--lx, #000) calc(var(--lv, 0) * var(--lv, 0) * 30%), #eef0f3) 60%, color-mix(in srgb, var(--lx, #000) calc(var(--lv, 0) * var(--lv, 0) * 45%), #cfd4db)); }
+body[data-mode="lights"] .rig .pad .prog, body[data-mode="lights"] .rig .pad .badge, body[data-mode="lights"] .rig .pad .bc, body[data-mode="lights"] .rig .pad .qph { visibility: hidden; }
+body[data-mode="lights"] .rig .bars .bar span { background: color-mix(in srgb, var(--c) calc(min(1, var(--lv, 0) * 1.7) * 100%), #2a2f38) !important; opacity: 1 !important; transition: none !important; }
+body[data-mode="lights"] .rig .pad::before { display: none !important; }   /* choke-group label (e.g. HORNS): the show is the only thing on the pads */
+
+/* panel */
+.lx-scroll { overflow: auto; padding: var(--space-24) var(--space-24) 0; display: flex; flex-direction: column; gap: var(--space-16); flex: 1; }
+.lx-scroll::-webkit-scrollbar { width: 8px; }
+.lx-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 50%, transparent); border-radius: var(--radius-md); }
+.lx-note { font-size: 12px; line-height: 1.45; color: var(--warm); border: 1px solid var(--wash-warm-border); border-radius: var(--radius-md); padding: var(--space-8) var(--space-12); }
+.lx-group { display: flex; flex-direction: column; gap: var(--space-8); }
+.lx-gname { font-size: 11.5px; color: var(--text); opacity: .8; }
+.lx-shows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.lx-show:only-child { grid-column: 1 / -1; }
+.lx-show { text-align: left; padding: 6px 10px; font-size: 12px !important; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font: var(--wght-medium) 12.5px/1.2 var(--font-sans);
+  color: var(--text); background: transparent; transition: background var(--motion-quick), border-color var(--motion-quick); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lx-show:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.lx-show.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: var(--wght-strong); }
+.lx-about { font-size: 12.5px; line-height: 1.5; color: var(--text); min-height: 4.5em; }
+.lx-about b { color: var(--text); font-weight: var(--wght-strong); margin-right: 4px; }
+.lx-seg { flex: 1; display: flex; }
+.lx-seg button { flex: 1; padding-inline: 6px; text-transform: none; letter-spacing: 0; font-size: 12px; }
+.lx-seg button.on { background: var(--wash-accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.lx-tune { position: sticky; bottom: 0; background: var(--bg-card); border-top: 1px solid var(--border); padding: var(--space-12) 0 var(--space-16); margin-top: auto; z-index: 2; }
+.lx-status { font-size: 12px; color: var(--text-dim); }
+.lx-status.on { color: var(--accent); }
+.lx-range { flex: 1; accent-color: var(--accent); min-width: 0; }
+.lx-hue { accent-color: auto; }
+.lx-scroll .row .val { font: 12px var(--font-mono); color: var(--text); min-width: 38px; text-align: right; }
+.lx-chip { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); flex: none; }
+
+/* switch */
+.lx-sw { display: inline-flex; align-items: center; gap: var(--space-12); font: var(--wght-medium) 13px var(--font-sans); color: var(--text); background: none; padding: 2px 0; text-align: left; }
+.lx-sw i { width: 34px; height: 20px; border-radius: 10px; background: var(--border-strong); box-shadow: inset 0 0 0 1px #5c6370; position: relative; flex: none; transition: background var(--motion-quick); }
+.lx-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); transition: transform var(--motion-quick); }
+.lx-sw.on i { background: var(--accent); }
+.lx-sw.on i::after { transform: translateX(14px); background: var(--accent-fg); }
+.lx-top .lx-sw { font-size: 14px; font-weight: var(--wght-strong); }
+
+/* tilt pad */
+.lx-tiltrow { display: flex; align-items: center; gap: var(--space-16); }
+.lx-tilt { width: 84px; height: 84px; flex: none; border-radius: var(--radius-md); border: 1px solid var(--border-strong); position: relative; cursor: grab; touch-action: none;
+  background: radial-gradient(circle, var(--wash-accent-soft), transparent 70%), linear-gradient(var(--border) 0 0) center / 1px 100% no-repeat, linear-gradient(var(--border) 0 0) center / 100% 1px no-repeat; }
+.lx-tilt.held { cursor: grabbing; border-color: var(--accent); }
+.lx-tilt i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.lx-show:disabled { opacity: .45; text-decoration: line-through; cursor: not-allowed; }

@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "synido-tempopad",
+  "name": "Synido TempoPAD",
+  "maker": "Synido",
+  "learned": false,
+  "_doc": "PLACEHOLDER until someone runs Learn controller on a real unit. P16 manual: Key mode = notes from C1 (bottom-left), User mode = 3 pad banks set in the Synido editor. No host LED control documented (test with Learn's LED probe). Port seen as 'Synido TempoPad P16'.",
+  "match": [
+    "TempoPad",
+    "TempoPAD",
+    "Synido"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 1,
+      "note": 48
+    },
+    {
+      "ch": 1,
+      "note": 49
+    },
+    {
+      "ch": 1,
+      "note": 50
+    },
+    {
+      "ch": 1,
+      "note": 51
+    },
+    {
+      "ch": 1,
+      "note": 44
+    },
+    {
+      "ch": 1,
+      "note": 45
+    },
+    {
+      "ch": 1,
+      "note": 46
+    },
+    {
+      "ch": 1,
+      "note": 47
+    },
+    {
+      "ch": 1,
+      "note": 40
+    },
+    {
+      "ch": 1,
+      "note": 41
+    },
+    {
+      "ch": 1,
+      "note": 42
+    },
+    {
+      "ch": 1,
+      "note": 43
+    },
+    {
+      "ch": 1,
+      "note": 36
+    },
+    {
+      "ch": 1,
+      "note": 37
+    },
+    {
+      "ch": 1,
+      "note": 38
+    },
+    {
+      "ch": 1,
+      "note": 39
+    }
+  ],
+  "banks": {
+    "count": 4,
+    "mode": "app",
+    "offset": 0,
+    "select": []
+  },
+  "sides": [],
+  "led": {
+    "type": "none",
+    "ring": false
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  }
+}

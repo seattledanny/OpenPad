@@ -1,0 +1,116 @@
+/* OpenPad v0.4 · Sync popover, top bar clock chip states, Now strip track block + countdown pill, ring mirror.
+ * Design tokens + existing --led-* / --accent only. Text stays light on dark (no faint text). */
+
+/* ─── Top bar: the chip sits in a wrapper so the popover isn't clipped; the wrapper shrinks, never widens the page ─── */
+.top > .sync-wrap { position: relative; display: flex; align-items: center; flex: 0 1000 auto; min-width: 120px; }   /* shrinks long before the controller names do */
+/* Wide windows: the controller names never shrink (a sub-pixel share was enough to ellipsize "MF3D"); the Sync chip takes all the squeeze.
+   Narrow windows keep the b4 rule (names may shrink too) so the top bar never widens the page. */
+@media (min-width: 1240px) { .top .devpick { flex-shrink: 0; } }
+.top .sync-wrap .clock { gap: 5px; }
+.sync-wrap .clock { min-width: 0; }
+.dot.err { background: var(--led-red); box-shadow: 0 0 6px color-mix(in srgb, var(--led-red) 60%, transparent); }
+.dot.err::after { display: none; }
+.clock.click.open strong, .clock.click.open .mono { color: var(--text); }
+.clock.click.open { background: var(--bg-elevated); box-shadow: 0 0 0 1px var(--border-strong); }
+.sync-wrap .clock { padding: 4px 6px; margin: -4px -6px; }
+.top .clock .mono { font-variant-numeric: tabular-nums; }
+
+/* ─── Popover (same family as the Controller menu) ─── */
+.syncmenu { position: absolute; top: calc(100% + 10px); left: -6px; width: 384px; max-height: calc(100vh - 80px); overflow-y: auto; z-index: 80;
+  display: flex; flex-direction: column; padding: 6px 6px 10px; color: var(--text);
+  background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-modal); }
+.syncmenu[hidden] { display: none; }
+.sy-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 4px; }
+.sy-head .eyebrow { color: var(--text); }
+.sy-now { display: inline-flex; align-items: center; gap: 6px; font: 11px var(--font-mono); color: var(--text); }
+.sy-sec { display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 12px; border-top: 1px solid var(--border); }
+.sy-head + .sy-sec { border-top: 0; }
+.sy-lbl { font: 700 10px/1.2 var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--text); }
+.sy-hint { font-size: 11.5px; line-height: 1.4; color: color-mix(in srgb, var(--text) 70%, var(--text-dim)); }   /* readable on the dark popover */
+.sy-txt { font-size: 12.5px; color: var(--text); }
+.sy-row { display: flex; align-items: center; gap: 10px; }
+.sy-row .sy-lbl { flex: none; }
+.sy-val { margin-left: auto; font: 11px var(--font-mono); color: var(--text); white-space: nowrap; }
+.sy-row .sy-sw { flex: none; }
+.sy-row .sy-lbl + .sy-sw { margin-left: auto; }
+.sy-src button { padding: 7px 4px; letter-spacing: .06em; }
+
+/* on/off switch */
+.sy-sw { position: relative; width: 34px; height: 20px; border-radius: var(--radius-pill); background: var(--bg); border: 1px solid var(--border-strong); cursor: pointer;
+  transition: background var(--motion-quick), border-color var(--motion-quick); }
+.sy-sw i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-dim); transition: transform var(--motion-quick), background var(--motion-quick); }
+.sy-sw.on { background: var(--accent); border-color: var(--accent); }
+.sy-sw.on i { transform: translateX(14px); background: var(--accent-fg); }
+.sy-sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* port / offset fields */
+.sy-f { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-size: 12px; color: var(--text); }
+.sy-f > span:first-child { flex: none; }
+.field.sm { min-height: 30px; padding: 4px 8px; font: 12.5px var(--font-mono); flex: 1; min-width: 0; }
+.field.sm em { font-style: normal; color: var(--text-dim); flex: none; }
+.field.sm input[type="number"] { -moz-appearance: textfield; }
+.field.sm input::-webkit-inner-spin-button { opacity: 1; }
+.sy-stat { font: 11.5px var(--font-mono); color: var(--text); }
+.sy-stat[data-c="ok"] { color: var(--green); }
+.sy-stat[data-c="err"], .sy-err { color: var(--led-red); }
+.sy-err { font-size: 12px; }
+
+/* drop countdown section chips */
+.sy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sy-chips button { padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); font: 500 12px var(--font-sans); color: var(--text); }
+.sy-chips button:hover { border-color: var(--text-dim); }
+.sy-chips button.on { background: var(--wash-accent-soft); border-color: var(--accent); color: var(--accent); }
+.sy-chips.off button.on { background: none; border-color: var(--text-dim); color: var(--text); }
+
+/* section actions */
+.sy-acts { display: flex; flex-direction: column; gap: 6px; }
+.sy-act { display: flex; align-items: center; gap: 10px; }
+.sy-act > span { flex: 0 0 64px; font-size: 12.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sy-act .field.select { flex: 1; font-family: var(--font-sans); }
+.sy-act .field.select .txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in srgb, var(--text) 70%, var(--text-dim)); }
+.sy-act .field.select.set .txt { color: var(--text); }
+.sy-act .field.select.set { border-color: var(--wash-accent-border); }
+
+/* ─── Now strip: track block (left) + countdown pill ─── */
+.nowbar.has-np .chips { flex: 1 1 0; min-width: 0; overflow: hidden; }
+.nowbar .np { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; min-width: 0; max-width: 60%; padding-right: var(--space-12); margin-right: 2px; border-right: 1px solid var(--border); height: 34px; }
+.nowbar .np[hidden] { display: none; }
+.nowbar .np > * { flex: none; white-space: nowrap; }
+.np-deck { font: 700 9.5px/1 var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--text); padding: 4px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.nowbar .np .np-tx { flex: 0 1 auto; min-width: 40px; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: var(--text); }
+.np-tx b { font-weight: var(--wght-strong); color: var(--led-white); }
+.np-tx span { margin-left: 8px; color: var(--text); opacity: .85; }
+.np-meta { font: 11.5px var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.np-sec { font: 600 11px/1 var(--font-sans); letter-spacing: .6px; padding: 5px 8px; border-radius: var(--radius-sm); background: var(--bg-elevated); color: var(--text); }
+.np-sec[hidden], .np-pill[hidden] { display: none; }
+.np-pill { --pk: 0; display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg);
+  color: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
+.np-pill b { font: 800 12px/1 var(--font-sans); letter-spacing: 1px; color: var(--led-white); }
+.np-pill em { font: 11.5px/1 var(--font-mono); font-style: normal; color: var(--text); }
+.np-pill.near, .np-pill.last { border-color: var(--accent); background: var(--wash-accent-soft); }
+.np-pill.near b, .np-pill.near em, .np-pill.last b, .np-pill.last em { color: var(--accent); }
+.np-pill.last { transform: scale(calc(1 + var(--pk) * .05));
+  box-shadow: 0 0 calc(var(--pk) * 12px) calc(var(--pk) * 2px) color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) calc(8% + var(--pk) * 18%), var(--bg)); }
+
+/* ─── Screen mirror of the ring effect (§8): idle rings pulse white; flash = every ring ─── */
+.rig { --dfx: 0; --dfl: 0; }
+.rig.dropfx .pad .glow { background: color-mix(in srgb, var(--led-white) calc(var(--dfl) * 100%), var(--c)); transition: none; }
+.rig.dropfx .pad.st-loaded .glow, .rig.dropfx .pad.st-empty .glow {
+  background: color-mix(in srgb, var(--led-white) calc(var(--dfx) * 100%), var(--c));
+  opacity: calc(.7 + var(--dfx) * .3);
+  box-shadow: 0 0 0 calc(var(--dfx) * 2px) rgba(20, 22, 28, .35),
+    0 0 calc(var(--dfx) * 18px) calc(var(--dfx) * 4px) color-mix(in srgb, var(--c) 80%, transparent); }
+.rig.dropfx .pad.empty.st-empty .glow { background: color-mix(in srgb, var(--led-white) calc(var(--dfx) * 100%), #c9ced6); opacity: .9; }
+
+/* Review fixes */
+.rig.dropfx .pad .glow { box-shadow: 0 0 0 calc(var(--dfl) * 2px) rgba(20, 22, 28, .4), 0 0 calc(var(--dfl) * 24px) calc(var(--dfl) * 6px) rgba(255, 255, 255, .9); }
+.rig.dropfx .pad.st-loaded .glow, .rig.dropfx .pad.st-empty .glow {
+  box-shadow: 0 0 0 calc(max(var(--dfx), var(--dfl)) * 2px) rgba(20, 22, 28, .35),
+    0 0 calc(var(--dfx) * 18px) calc(var(--dfx) * 4px) color-mix(in srgb, var(--c) 80%, transparent),
+    0 0 calc(var(--dfl) * 24px) calc(var(--dfl) * 6px) rgba(255, 255, 255, .9); }
+.clock .st-wait { color: var(--led-amber, #f5b942); }
+.clock .st-err { color: var(--led-red); }
+.toast.t-low { top: auto; bottom: 76px; translate: -50% 0; }   /* not .bottom: that is the drawer class */
+.nowbar .chip .bk { color: var(--text); opacity: .7; }
+.sy-cd-lbl { font: 600 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text); opacity: .75; margin: 6px 0 4px; }

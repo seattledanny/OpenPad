@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "kind": "device",
+  "id": "novation-launchpad-mk2",
+  "name": "Novation Launchpad MK2",
+  "maker": "Novation",
+  "learned": false,
+  "verified": false,
+  "sources": [
+    "https://fael-downloads-prod.focusrite.com/customer/prod/s3fs-public/downloads/Launchpad%20MK2%20Programmers%20Reference%20Manual%20v1.03.pdf"
+  ],
+  "_notes": "Mode: Session layout (press Session; channel 1, Figure 4 of the reference: bottom row 11-18, top row 81-88). Rows are 10 apart, so no single offset makes quadrant banks: OpenPad uses the bottom-left 4x4 (11-14, 21-24, 31-34, 41-44) with 4 app banks. User 1 (drum layout) is not used because its channel is set in the bootloader (6-8). LEDs: note on channel 1, velocity = colour from the 128-colour table (examples in the reference: 9 orange, 13 yellow, 45 blue, 53 pink; velocity 0 = off). Sides = right-hand round buttons (notes 89 down to 19). Controls = top round buttons (CC 104-111, light with CC). UNSURE: the reference does not say which layout it powers up in; pick Session.",
+  "match": [
+    "Launchpad MK2"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 1,
+      "note": 41
+    },
+    {
+      "ch": 1,
+      "note": 42
+    },
+    {
+      "ch": 1,
+      "note": 43
+    },
+    {
+      "ch": 1,
+      "note": 44
+    },
+    {
+      "ch": 1,
+      "note": 31
+    },
+    {
+      "ch": 1,
+      "note": 32
+    },
+    {
+      "ch": 1,
+      "note": 33
+    },
+    {
+      "ch": 1,
+      "note": 34
+    },
+    {
+      "ch": 1,
+      "note": 21
+    },
+    {
+      "ch": 1,
+      "note": 22
+    },
+    {
+      "ch": 1,
+      "note": 23
+    },
+    {
+      "ch": 1,
+      "note": 24
+    },
+    {
+      "ch": 1,
+      "note": 11
+    },
+    {
+      "ch": 1,
+      "note": 12
+    },
+    {
+      "ch": 1,
+      "note": 13
+    },
+    {
+      "ch": 1,
+      "note": 14
+    }
+  ],
+  "banks": {
+    "mode": "app",
+    "count": 4,
+    "offset": 0,
+    "select": []
+  },
+  "sides": [
+    {
+      "key": "scene-1",
+      "ch": 1,
+      "note": 89,
+      "label": "Scene 1"
+    },
+    {
+      "key": "scene-2",
+      "ch": 1,
+      "note": 79,
+      "label": "Scene 2"
+    },
+    {
+      "key": "scene-3",
+      "ch": 1,
+      "note": 69,
+      "label": "Scene 3"
+    },
+    {
+      "key": "scene-4",
+      "ch": 1,
+      "note": 59,
+      "label": "Scene 4"
+    },
+    {
+      "key": "scene-5",
+      "ch": 1,
+      "note": 49,
+      "label": "Scene 5"
+    },
+    {
+      "key": "scene-6",
+      "ch": 1,
+      "note": 39,
+      "label": "Scene 6"
+    },
+    {
+      "key": "scene-7",
+      "ch": 1,
+      "note": 29,
+      "label": "Scene 7"
+    },
+    {
+      "key": "scene-8",
+      "ch": 1,
+      "note": 19,
+      "label": "Scene 8"
+    }
+  ],
+  "controls": [
+    {
+      "key": "top-1",
+      "kind": "button",
+      "ch": 1,
+      "cc": 104,
+      "label": "Top 1"
+    },
+    {
+      "key": "top-2",
+      "kind": "button",
+      "ch": 1,
+      "cc": 105,
+      "label": "Top 2"
+    },
+    {
+      "key": "top-3",
+      "kind": "button",
+      "ch": 1,
+      "cc": 106,
+      "label": "Top 3"
+    },
+    {
+      "key": "top-4",
+      "kind": "button",
+      "ch": 1,
+      "cc": 107,
+      "label": "Top 4"
+    },
+    {
+      "key": "top-5",
+      "kind": "button",
+      "ch": 1,
+      "cc": 108,
+      "label": "Top 5"
+    },
+    {
+      "key": "top-6",
+      "kind": "button",
+      "ch": 1,
+      "cc": 109,
+      "label": "Top 6"
+    },
+    {
+      "key": "top-7",
+      "kind": "button",
+      "ch": 1,
+      "cc": 110,
+      "label": "Top 7"
+    },
+    {
+      "key": "top-8",
+      "kind": "button",
+      "ch": 1,
+      "cc": 111,
+      "label": "Top 8"
+    }
+  ],
+  "led": {
+    "type": "noteVelocity",
+    "ring": false,
+    "ch": 1,
+    "offVelocity": 0,
+    "palette": {
+      "off": 0,
+      "red": 5,
+      "orange": 9,
+      "amber": 96,
+      "gold": 13,
+      "lime": 17,
+      "green": 21,
+      "cyan": 37,
+      "blue": 45,
+      "purple": 49,
+      "pink": 53,
+      "white": 3
+    }
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  }
+}

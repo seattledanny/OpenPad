@@ -1,0 +1,68 @@
+name: Community library
+
+on:
+  pull_request:
+    paths:
+      - "community/**"
+      - "schemas/**"
+      - "Resources/profiles/**"
+      - "tools/build-community-index.py"
+      - "tools/test_community_index.py"
+      - ".github/workflows/community.yml"
+  push:
+    branches: [main]
+    paths:
+      - "community/**"
+      - "schemas/**"
+      - "Resources/profiles/**"
+      - "tools/build-community-index.py"
+      - "tools/test_community_index.py"
+      - ".github/workflows/community.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check files and run tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check community files
+        run: python3 tools/build-community-index.py --check
+      - name: Run index tests
+        run: python3 -m unittest -v tools/test_community_index.py
+      - name: Cross-check with full JSON Schema validator
+        run: |
+          python3 -m pip install --quiet "jsonschema>=4.18"
+          python3 - <<'PY'
+          import json, glob, sys
+          from jsonschema import Draft202012Validator
+          bad = 0
+          for kind, folder in (("device", "devices"), ("mapping", "mappings"), ("layout", "layouts")):
+              schema = json.load(open(f"schemas/{kind}.schema.json"))
+              Draft202012Validator.check_schema(schema)
+              v = Draft202012Validator(schema)
+              for path in sorted(glob.glob(f"community/{folder}/*.json")):
+                  for e in v.iter_errors(json.load(open(path))):
+                      bad += 1
+                      print(f"{path}: {e.json_path}: {e.message}")
+          Draft202012Validator.check_schema(json.load(open("schemas/manifest.schema.json")))
+          sys.exit(1 if bad else 0)
+          PY
+
+  index:
+    name: index.json is up to date
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fail if community/index.json is stale
+        run: python3 tools/build-community-index.py --stale

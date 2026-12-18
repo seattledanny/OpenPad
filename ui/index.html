@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="openpad-app">
+<head>
+<meta charset="utf-8">
+<title>OpenPad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="a.css">
+<link rel="stylesheet" href="plus.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="wizards.css">
+<link rel="stylesheet" href="sync.css">
+<link rel="stylesheet" href="edit.css">
+<link rel="stylesheet" href="phrase.css">
+<link rel="stylesheet" href="search.css">
+<link rel="stylesheet" href="tagedit.css">
+<link rel="stylesheet" href="lights.css">
+<link rel="stylesheet" href="saveload.css">
+<link rel="stylesheet" href="share.css">
+</head>
+<!-- Flags = the base features (final modes states teach browser) + Part B (kinds choke volume mixer). -->
+<body class="dir-a" data-f="final modes states teach browser kinds choke volume mixer" data-mode="load" data-drawer="midi">
+<div class="app">
+  <header class="top">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="wordmark">Open<b>Pad</b></div>
+    <span class="sep"></span>
+    <div class="devpick"><div class="devs" data-devs><button class="dev on"><span class="dot amber"></span><strong>Controller</strong><span class="mono">not connected</span></button></div>
+      <div class="devmenu-wrap"><button class="devmenu-btn" data-devmenu-btn title="Controller menu: Color check, LED test, Learn, Add controller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Controller<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="devmenu" hidden></div></div></div>
+    <span class="sep"></span>
+    <div class="seg djapp" data-djapp><button data-app="serato">Serato DJ Pro</button><button data-app="djay">djay</button></div>
+    <span class="sep"></span>
+    <div class="sync-wrap"><div class="clock click" data-link title="Sync: clock source, Link, djay"><span class="dot off"></span><strong>Link</strong><span class="mono" data-linktxt>off</span>
+      <span class="beats"><i></i><i></i><i></i><i></i></span><span class="bb mono">1.1</span></div>
+      <div class="syncmenu" hidden></div></div>
+    <span class="grow"></span>
+    <div class="seg modes"><button data-mode-btn="perform">Perform</button><button data-mode-btn="load">Load</button><button data-mode-btn="lights">Lights</button></div>
+    <span class="tag ver"></span>
+  </header>
+  <main class="main">
+    <aside class="lib"></aside>
+    <section class="stage">
+      <div class="banks"><span class="eyebrow">Bank</span><div class="tabs" style="display:flex;gap:8px"></div>
+        <div class="right"><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked · <kbd>Tab</kbd> = load</span></div></div>
+      <div class="perf-bar">
+        <div class="clock big"><span class="beats"><i></i><i></i><i></i><i></i></span>
+          <div class="read"><span class="bb">1.1</span><span class="sub">bar · beat</span></div>
+          <div class="read"><span class="bpm">—</span><span class="sub" data-bpmsub>BPM · Link</span></div>
+          <span class="nx"></span></div>
+        <button class="stopall" data-stopall title="Tap = stop at the next bar · hold = fade out now">Stop all<em>tap = at the bar · hold = fade now</em></button>
+      </div>
+      <div class="floor" data-view="flat"><div class="rig"></div></div>
+      <div class="bottom">
+        <div class="drawer-tabs"><button data-drawer-btn="mixer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Bank mixer</button><button data-drawer-btn="midi">MIDI in</button><span class="dt-hint">drag a fader · green = playing now</span></div>
+        <div class="monitor"><span class="eyebrow">MIDI in</span><div class="log"></div><span class="hint">Click a pad, a bank bar or a side button</span></div>
+        <div class="mixer"></div>
+        <div class="phbar" data-ph hidden></div>
+        <div class="nowbar"><div class="np" data-np hidden></div><span class="eyebrow">Now</span><span class="chips"></span></div>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="scroll"></div>
+      <div class="p-foot">
+        <button class="btn primary" data-act="test"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 3l14 9-14 9V3z"/></svg>Test</button>
+        <button class="btn teach" data-act="teach" title="Sends this pad's MIDI once so Serato, djay or SoundSwitch can learn it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Teach</button>
+        <button class="btn ghost" data-act="copy">Copy to…</button>
+        <button class="btn ghost" data-act="clear">Clear</button>
+        <span class="saved"><span class="dot"></span>Saved</span>
+      </div>
+    </aside>
+    <aside class="lx-panel"><div class="lx-scroll"></div></aside>
+  </main>
+</div>
+<div class="dragcard" aria-hidden="true"><span class="ghost"></span><b>Drop to load</b><span class="nm"></span><span class="sub"></span></div>
+<div class="toast"></div>
+<script src="dev-bridge.js"></script>
+<script src="dev-saveload.js"></script>
+<script src="dev-share.js"></script>
+<script src="wizards.js"></script>
+<script src="sync.js"></script>
+<script src="phrase.js"></script>
+<script src="search.js"></script>
+<script src="tagedit.js"></script>
+<script src="app.js"></script>
+<script src="edit.js"></script>
+<script src="lights/lib.js"></script>
+<script src="lights/shows/_list.js"></script>
+<script src="lights.js"></script>
+<script src="saveload.js"></script>
+<script src="share.js"></script>
+</body>
+</html>

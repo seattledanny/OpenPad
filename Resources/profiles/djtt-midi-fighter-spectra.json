@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "kind": "device",
+  "id": "djtt-midi-fighter-spectra",
+  "name": "Midi Fighter Spectra",
+  "maker": "DJ TechTools",
+  "learned": false,
+  "verified": false,
+  "sources": [
+    "https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Spectra+User+Guide.pdf",
+    "https://store.djtechtools.com/pages/midi-fighter-setup/midi-fighter-spectra"
+  ],
+  "_notes": "Factory settings (base channel 3, root note 36), user guide Ver 2026-11-20. Arcade buttons send notes on channel 3; bank 1 = 36-51 with 36 bottom-left, each bank +16 (Appendix 1). Bank change = note on channel 4, notes 0-3. Sides = channel 4 notes 20-25 (Appendix 1, bank 1), but from a factory reset all six side buttons are Previous/Next Bank and send no MIDI; set them to Note and untick 'Bank Side Buttons' to use them. LEDs: Classic colour map (default): note on, same note and channel, velocity = colour (13-18 red ... 115-120 white); velocity 0 returns to the Utility colour, velocities 1-12 = dark, so offVelocity is 1. UNSURE: the guide's palette picture and text disagree on 7-12; palette follows the text and the tested mf3d profile.",
+  "match": [
+    "Midi Fighter Spectra"
+  ],
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "pads": [
+    {
+      "ch": 3,
+      "note": 48
+    },
+    {
+      "ch": 3,
+      "note": 49
+    },
+    {
+      "ch": 3,
+      "note": 50
+    },
+    {
+      "ch": 3,
+      "note": 51
+    },
+    {
+      "ch": 3,
+      "note": 44
+    },
+    {
+      "ch": 3,
+      "note": 45
+    },
+    {
+      "ch": 3,
+      "note": 46
+    },
+    {
+      "ch": 3,
+      "note": 47
+    },
+    {
+      "ch": 3,
+      "note": 40
+    },
+    {
+      "ch": 3,
+      "note": 41
+    },
+    {
+      "ch": 3,
+      "note": 42
+    },
+    {
+      "ch": 3,
+      "note": 43
+    },
+    {
+      "ch": 3,
+      "note": 36
+    },
+    {
+      "ch": 3,
+      "note": 37
+    },
+    {
+      "ch": 3,
+      "note": 38
+    },
+    {
+      "ch": 3,
+      "note": 39
+    }
+  ],
+  "banks": {
+    "mode": "noteOffset",
+    "count": 4,
+    "offset": 16,
+    "select": [
+      {
+        "ch": 4,
+        "note": 0,
+        "bank": 1
+      },
+      {
+        "ch": 4,
+        "note": 1,
+        "bank": 2
+      },
+      {
+        "ch": 4,
+        "note": 2,
+        "bank": 3
+      },
+      {
+        "ch": 4,
+        "note": 3,
+        "bank": 4
+      }
+    ]
+  },
+  "sides": [
+    {
+      "key": "left-0",
+      "ch": 4,
+      "note": 22,
+      "label": "Left 1"
+    },
+    {
+      "key": "left-1",
+      "ch": 4,
+      "note": 21,
+      "label": "Left 2"
+    },
+    {
+      "key": "left-2",
+      "ch": 4,
+      "note": 20,
+      "label": "Left 3"
+    },
+    {
+      "key": "right-0",
+      "ch": 4,
+      "note": 25,
+      "label": "Right 1"
+    },
+    {
+      "key": "right-1",
+      "ch": 4,
+      "note": 24,
+      "label": "Right 2"
+    },
+    {
+      "key": "right-2",
+      "ch": 4,
+      "note": 23,
+      "label": "Right 3"
+    }
+  ],
+  "controls": [],
+  "led": {
+    "type": "noteVelocity",
+    "ring": true,
+    "ch": "same",
+    "offVelocity": 1,
+    "palette": {
+      "off": 1,
+      "red": 15,
+      "orange": 27,
+      "gold": 39,
+      "lime": 51,
+      "green": 63,
+      "cyan": 75,
+      "blue": 87,
+      "purple": 99,
+      "pink": 111,
+      "white": 118
+    }
+  },
+  "view": {
+    "kind": "grid",
+    "glb": null,
+    "image": null
+  }
+}

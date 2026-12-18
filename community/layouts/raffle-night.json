@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "layout",
+  "name": "Raffle Night",
+  "author": "OpenPad",
+  "description": "A small set for raffles and prize draws. Fits any controller with 4 or more pads.",
+  "created": "2026-12-18",
+  "app": "OpenPad 0.8.0",
+  "grid": {
+    "rows": 1,
+    "cols": 4
+  },
+  "banks": [
+    {
+      "n": 1,
+      "name": "Raffle",
+      "color": "green",
+      "pads": [
+        {
+          "type": "sound",
+          "name": "Drum roll",
+          "color": "orange",
+          "sound": "drum-roll",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Winner!",
+          "color": "green",
+          "sound": "applause",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Ding",
+          "color": "white",
+          "sound": "bell",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        },
+        {
+          "type": "sound",
+          "name": "Ba-dum-tss",
+          "color": "amber",
+          "sound": "rimshot",
+          "play": "One-shot",
+          "volume": 80,
+          "anim": "Flash on hit",
+          "idle": 35,
+          "startOn": "Now"
+        }
+      ]
+    }
+  ],
+  "sounds": {
+    "drum-roll": {
+      "name": "Drum roll",
+      "file": "drum-roll.wav",
+      "dur": 4.0,
+      "tags": [
+        "drums",
+        "build"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "applause": {
+      "name": "Applause",
+      "file": "applause.wav",
+      "dur": 6.0,
+      "tags": [
+        "crowd",
+        "cheer"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "bell": {
+      "name": "Bell",
+      "file": "bell.wav",
+      "dur": 2.5,
+      "tags": [
+        "bell",
+        "ding"
+      ],
+      "type": "One-shot",
+      "included": false
+    },
+    "rimshot": {
+      "name": "Rimshot",
+      "file": "rimshot.wav",
+      "dur": 1.2,
+      "tags": [
+        "drums",
+        "joke"
+      ],
+      "type": "One-shot",
+      "included": false
+    }
+  }
+}

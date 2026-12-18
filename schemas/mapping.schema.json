@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/seattledanny/OpenPad/blob/main/schemas/mapping.schema.json",
+  "title": "OpenPad mapping file",
+  "description": "What each extra button and knob/fader does on one device. Pads are not here (pads come from a layout).",
+  "type": "object",
+  "required": [
+    "schema",
+    "kind",
+    "name",
+    "device"
+  ],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^_": {}
+  },
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "kind": {
+      "const": "mapping"
+    },
+    "name": {
+      "$ref": "#/$defs/name"
+    },
+    "author": {
+      "$ref": "#/$defs/author"
+    },
+    "description": {
+      "$ref": "#/$defs/description"
+    },
+    "created": {
+      "$ref": "#/$defs/created"
+    },
+    "app": {
+      "$ref": "#/$defs/app"
+    },
+    "device": {
+      "$ref": "#/$defs/deviceId"
+    },
+    "sides": {
+      "type": "object",
+      "description": "Side button key (from the device file) -> its job.",
+      "propertyNames": {
+        "$ref": "#/$defs/key"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/side"
+      }
+    },
+    "controls": {
+      "type": "object",
+      "description": "Control key (from the device file's controls) -> its job.",
+      "propertyNames": {
+        "$ref": "#/$defs/key"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/control"
+      }
+    }
+  },
+  "$defs": {
+    "author": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}([T ][0-9:.]+(Z|[+-]\\d{2}:?\\d{2})?)?$",
+      "description": "ISO date, e.g. 2026-12-18 or 2026-12-18T10:00:00Z."
+    },
+    "app": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "App that wrote the file, e.g. OpenPad 0.8.0."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "deviceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,40}$",
+      "description": "A device (profile) id."
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,40}$"
+    },
+    "side": {
+      "type": "object",
+      "required": [
+        "job"
+      ],
+      "properties": {
+        "job": {
+          "enum": [
+            "shift",
+            "stopAll",
+            "tapTempo",
+            "bankNext",
+            "midi",
+            "tilt",
+            "none"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "press": {
+          "enum": [
+            "Tap",
+            "Hold",
+            "Latch",
+            "Toggle"
+          ]
+        }
+      },
+      "description": "Other keys (what, parked, MIDI details) are kept as-is."
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "job"
+      ],
+      "properties": {
+        "job": {
+          "enum": [
+            "masterVolume",
+            "padVolume",
+            "midi",
+            "none"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "description": "Other keys are kept as-is."
+    }
+  }
+}
